@@ -1,0 +1,899 @@
+{
+  "prologue": {
+    "title": "The Night Shift",
+    "subtitle": "OPTIX · InfoCity After Midnight",
+    "beats": [
+      {
+        "id": "rain_intro",
+        "scene": "black_rain",
+        "speaker": "Narrator",
+        "text": "Every city has two sides. One that people see during the day. And one that comes alive after midnight.",
+        "caption": "Rain lashes the windshield. A distant siren fades as an old engine turns over."
+      },
+      {
+        "id": "skyline_drift",
+        "scene": "nova_skyline",
+        "speaker": "Narrator",
+        "text": "Some people come here to make money. Some come to find themselves. And some come because they have nowhere else to go. This is your city now. Seven days. Seven skills. One opportunity.",
+        "caption": "From the glass towers of Downtown to the crooked lanes of the Old Quarter and the neon glow of the Neon District."
+      },
+      {
+        "id": "red_light",
+        "scene": "taxi_redlight",
+        "speaker": "Narrator",
+        "text": "Your shift starts now.",
+        "caption": "An old yellow-and-black taxi idles beneath a bleeding red signal."
+      }
+    ]
+  },
+  "playerCreation": {
+    "mechanicName": "Sameer",
+    "mechanicRole": "Garage Mechanic · Old Quarter",
+    "introText": "Sameer wipes oil from his knuckles and slides an iron key ring and a crumpled rent slip across the hood—a small room above his garage.",
+    "mechanicLine": "She starts on the second try. Never the first. Don't take it personally.",
+    "platePrefixes": [
+      "NV-04",
+      "NV-19",
+      "NV-42",
+      "NV-77"
+    ],
+    "backgrounds": [
+      {
+        "id": "outsider",
+        "label": "Just Off the Night Train",
+        "detail": "No debts in InfoCity yet—just a suitcase and a clean licence."
+      },
+      {
+        "id": "courier",
+        "label": "Former Late-Shift Courier",
+        "detail": "Used to rain, locked alleys, and people who don't leave names."
+      },
+      {
+        "id": "mechanic_kin",
+        "label": "Friend of a Friend",
+        "detail": "Sameer vouched for the room above the bay, no questions asked."
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "strength",
+      "name": "Strength & Stamina",
+      "short": "Iron"
+    },
+    {
+      "id": "driving",
+      "name": "Driving",
+      "short": "Lines"
+    },
+    {
+      "id": "detective",
+      "name": "Detective Instinct",
+      "short": "Small Things"
+    },
+    {
+      "id": "digital",
+      "name": "Digital Intelligence",
+      "short": "Static"
+    },
+    {
+      "id": "agility",
+      "name": "Agility & Reflexes",
+      "short": "Edge"
+    },
+    {
+      "id": "social",
+      "name": "Social Intelligence",
+      "short": "The Room"
+    },
+    {
+      "id": "strategy",
+      "name": "Strategy & Decision-Making",
+      "short": "The Last Fare"
+    }
+  ],
+  "act1Days": [
+    {
+      "day": 1,
+      "title": "Day 1: Iron",
+      "skillId": "strength",
+      "location": "Old Quarter Gym",
+      "trainer": "Rohan",
+      "shiftClock": "8:45 PM",
+      "weather": "Heavy Downpour · 18°C",
+      "radioChatter": "InfoCity 94.3 FM: Storm drains backing up near the Old Quarter docks. Police remind night cabs to watch warehouse blind alleys.",
+      "recap": "First night behind the wheel of Cab #729. You owe Sameer ₹3,500 for the room above the bay—and the archive clipping in your glovebox still lingers in the back of your mind.",
+      "farePrompt": "A late-evening dock shift worker climbs into the back seat, shaking rain off a soaked oilskin coat.",
+      "passengerDialogue": [
+        {
+          "speaker": "Dock Worker",
+          "text": "Drop me past Pier 4, cabbie. Whole block's locked down by private security—ever since Hale Meridian bought out the storage sheds."
+        },
+        {
+          "speaker": "Dock Worker",
+          "text": "Six months back another cab used to wait here every midnight. Vanished overnight, same yellow paint as yours."
+        }
+      ],
+      "fareOptions": [
+        {
+          "id": "steady_meter",
+          "label": "Run the meter honestly through the flooded lane",
+          "fare": 850,
+          "note": "Passenger leaves a warm tip and dry thanks."
+        },
+        {
+          "id": "double_back",
+          "label": "Take a second dockside hop before the gym closes",
+          "fare": 1050,
+          "note": "Tight turnaround, good fare in the glovebox."
+        }
+      ],
+      "trainingBrief": "Rohan points to a stack of wet tractor tyres and a three-flight concrete stairwell. 'Haul them cleanly before the timer drops. Don't rush the lift—lock your breath.'",
+      "watcherSign": "Across the rain-slicked street, a silver sedan idles with its headlights killed.",
+      "adrianPresence": "An unseen figure in the silver sedan watches how you handle weight, fatigue, and confrontation through the rain.",
+      "anonymousMessage": "Physical strength is useful. Knowing when to use it is more important.",
+      "choicePrompt": "Outside the gym, a drunk stranger shoulders hard into you and curses into your face.",
+      "choices": [
+        {
+          "id": "walk_away",
+          "label": "Step back and walk away",
+          "hint": "Keep your head clear and avoid a street brawl.",
+          "trustType": "cooperative",
+          "optionalKey": "day1_walk_away",
+          "strategyBonus": true,
+          "fareDelta": 0,
+          "outcome": "You breathe out, step around him, and head back to the cab. Across the street, the silver sedan's passenger scribbles a note before driving off."
+        },
+        {
+          "id": "shove_back",
+          "label": "Shove him back onto the curb",
+          "hint": "Make sure nobody pushes you around on night one.",
+          "trustType": "suspicious",
+          "optionalKey": null,
+          "strategyBonus": false,
+          "fareDelta": 0,
+          "outcome": "He hits the puddle hard. By the time you turn around, the silver sedan across the street is already pulling away—whoever was inside saw you throw the first shove."
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "title": "Day 2: Lines",
+      "skillId": "driving",
+      "location": "Downtown Circuit",
+      "trainer": "Elena",
+      "shiftClock": "9:10 PM",
+      "weather": "Crosswind Rain · 17°C",
+      "radioChatter": "Dispatch Radio: Hale Meridian Tower clears late-evening executive lane. Avoid the South Flyover service road unless cleared.",
+      "recap": "After your night at Rohan's gym and that anonymous pager ping, a stranger's silver sedan still feels one block behind you.",
+      "farePrompt": "Downtown glass towers empty out into neon mist. A soaked municipal clerk waves you down.",
+      "passengerDialogue": [
+        {
+          "speaker": "City Clerk",
+          "text": "Keep moving toward Central, please. Three zoning files went missing after Hale's reps visited our floor last Tuesday."
+        },
+        {
+          "speaker": "City Clerk",
+          "text": "Nobody speaks up anymore—someone always knows your plate, your mortgage, or your kid's school."
+        }
+      ],
+      "fareOptions": [
+        {
+          "id": "downtown_loop",
+          "label": "Cruise the Neon District transit loop",
+          "fare": 950,
+          "note": "Smooth traffic reading keeps fuel steady."
+        },
+        {
+          "id": "airport_express",
+          "label": "Catch an express drop by the bypass",
+          "fare": 1150,
+          "note": "Long straight run in heavy crosswinds."
+        }
+      ],
+      "trainingBrief": "Elena leans against a wet barrier overlooking the Downtown circuit. 'Anyone can press a pedal. I want to see you read traffic three cars ahead.'",
+      "watcherSign": "When you try to pay the track fee, Elena waves it off—someone already settled the session in crisp cash.",
+      "adrianPresence": "Whoever paid Elena in advance knew your shift schedule before you did—testing whether you drive reckless or disciplined.",
+      "anonymousMessage": "Every road leads somewhere. Choose carefully.",
+      "choicePrompt": "Your final passenger of the night is late for a train and offers extra cash to cut across a blind construction alley.",
+      "choices": [
+        {
+          "id": "keep_safe",
+          "label": "Stick to the lit arterial and keep the passenger safe",
+          "hint": "Refuse the reckless cut.",
+          "trustType": "cooperative",
+          "optionalKey": "day2_keep_safe",
+          "allyFlag": "elena",
+          "fareDelta": 0,
+          "outcome": "They catch the next train safely. Elena nods from the overpass as you pass—remembering a driver who doesn't panic behind the wheel."
+        },
+        {
+          "id": "risky_shortcut",
+          "label": "Take the blind shortcut for the bigger fare",
+          "hint": "Thread the barriers and pocket the bonus.",
+          "trustType": "neutral",
+          "optionalKey": null,
+          "fareDelta": 600,
+          "outcome": "Sparks scrape the undercarriage over steel plates, and the passenger grips the door handle white-knuckled—but you collect ₹600 extra."
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "title": "Day 3: Small Things",
+      "skillId": "detective",
+      "location": "Dusty Detective Agency",
+      "trainer": "Dev",
+      "shiftClock": "9:35 PM",
+      "weather": "Low Alley Mist · 16°C",
+      "radioChatter": "InfoCity News: Another Old Quarter bakery shutters abruptly after rejecting a commercial lease buyout.",
+      "recap": "Downtown's whispers match the dock gossip: Hale Meridian is leaning on ordinary people across the city—and someone paid for your track session in cash.",
+      "farePrompt": "A quiet midnight fare rides toward the older brick blocks behind the courthouse.",
+      "passengerDialogue": [
+        {
+          "speaker": "Press Courier",
+          "text": "Wait two blocks short of the agency. Reporters inside are nervous—Maya Sen's desk got tossed last week."
+        },
+        {
+          "speaker": "Press Courier",
+          "text": "She keeps a map on the wall tracking every forced buyout near Hale Meridian Tower."
+        }
+      ],
+      "fareOptions": [
+        {
+          "id": "court_run",
+          "label": "Wait outside the late-night press building",
+          "fare": 900,
+          "note": "Reporters tip well when the rain keeps others away."
+        },
+        {
+          "id": "station_hop",
+          "label": "Pick up a commuter from Central Station",
+          "fare": 1000,
+          "note": "Quick fare across gleaming tram tracks."
+        }
+      ],
+      "trainingBrief": "Dev spreads three handwritten statements about a missing courier bag across his scarred desk. 'One of these three is lying. Don't guess—check the timestamps.'",
+      "watcherSign": "Pinned to the corkboard behind Dev is a surveillance photo: a woman named Maya Sen circling the Hale Meridian tower on a city map.",
+      "adrianPresence": "Someone leaves a stitched leather wallet under your back floor mat after shift—watching whether honesty survives when rent is due.",
+      "anonymousMessage": "Not everything you see is the truth.",
+      "choicePrompt": "Sweeping the back seat after your shift, you find a stitched leather wallet tucked under the floor mat—with ₹1,200 inside and an ID card.",
+      "choices": [
+        {
+          "id": "return_wallet",
+          "label": "Track the address and return the wallet intact",
+          "hint": "No cash missing.",
+          "trustType": "cooperative",
+          "optionalKey": "day3_return_wallet",
+          "allyFlag": "maya",
+          "fareDelta": 0,
+          "outcome": "The owner turns out to be one of Maya Sen's sources. Word reaches Maya that the new driver in #729 can actually be trusted."
+        },
+        {
+          "id": "keep_cash",
+          "label": "Pocket the ₹1,200 and toss the leather in a bin",
+          "hint": "Rent is due at Sameer's garage.",
+          "trustType": "suspicious",
+          "optionalKey": null,
+          "fareDelta": 1200,
+          "outcome": "The notes feel heavier than usual in your pocket. Down the block, a camera shutter clicks from an upstairs window."
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "title": "Day 4: Static",
+      "skillId": "digital",
+      "location": "Basement Tech Lab",
+      "trainer": "Kabir Rao",
+      "shiftClock": "10:00 PM",
+      "weather": "Static Storm · 16°C",
+      "radioChatter": "Tech Band Static: Burst transmissions detected near Hale Meridian Plaza on legacy taxi telemetry frequencies.",
+      "recap": "Everywhere you look, Maya Sen's name and Hale Meridian overlap. Tonight, your own dashboard fare meter starts spitting encrypted static.",
+      "farePrompt": "Your fare meter flickers blue static every time you pass the Hale Meridian block.",
+      "passengerDialogue": [
+        {
+          "speaker": "Off-Shift Engineer",
+          "text": "Your meter's chirping like an old RF beacon. Did your mechanic install a fleet logger?"
+        },
+        {
+          "speaker": "Off-Shift Engineer",
+          "text": "Funny—I used to audit data vaults at Meridian. They had a hush-hush filing rig called... no, forget I said anything."
+        }
+      ],
+      "fareOptions": [
+        {
+          "id": "tech_park",
+          "label": "Run late-shift engineers from the Tech Arcade",
+          "fare": 1050,
+          "note": "Good tip; meter keeps glitching near Downtown."
+        },
+        {
+          "id": "neon_strip",
+          "label": "Circle the Neon District club strip",
+          "fare": 950,
+          "note": "Short hops, neon reflection on the cracked meter glass."
+        }
+      ],
+      "trainingBrief": "In a cramped basement lit by oscilloscopes, Kabir Rao cracks open your faulty fare meter. 'Look at the pulse pattern—it's running a cipher. Decode it.'",
+      "watcherSign": "Kabir freezes mid-solder: the meter isn't broken. A hidden chip inside has been logging your taxi's exact route to an unknown receiver.",
+      "adrianPresence": "The hidden meter chip proves the watcher has been mapping every stop you make in real time.",
+      "anonymousMessage": "Information is more valuable than money.",
+      "choicePrompt": "Kabir holds wire cutters over the transmitter board. 'Say the word and I yank it out—or leave it live and I'll trace where the packets go.'",
+      "choices": [
+        {
+          "id": "leave_tracker",
+          "label": "Leave the tracker inside so Kabir can trace it later",
+          "hint": "Let whoever is listening think you haven't noticed.",
+          "trustType": "cooperative",
+          "optionalKey": "day4_leave_tracker",
+          "allyFlag": "kabir_trace",
+          "fareDelta": 0,
+          "outcome": "Kabir seals the meter casing back up with a faint grin. 'Smart. Let's see who's paying for your mileage.'"
+        },
+        {
+          "id": "remove_tracker",
+          "label": "Rip the tracker out immediately",
+          "hint": "Nobody logs your routes without permission.",
+          "trustType": "suspicious",
+          "optionalKey": null,
+          "fareDelta": 0,
+          "outcome": "The board snaps cleanly. Whoever was receiving your signal suddenly goes dark—and knows you found their bug."
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "title": "Day 5: Edge",
+      "skillId": "agility",
+      "location": "Neon District Rooftops",
+      "trainer": "Nisha",
+      "shiftClock": "10:15 PM",
+      "weather": "Wet Neon Fog · 15°C",
+      "radioChatter": "Traffic Control: Private security sweep reported around empty commercial towers bordering the Neon Canal.",
+      "recap": "Whether Kabir is tracing your meter or the watcher noticed it go dead, the net around InfoCity is tightening.",
+      "farePrompt": "Midnight mist hangs over the Neon District billboards as club-goers hail cabs.",
+      "passengerDialogue": [
+        {
+          "speaker": "Stage Hand",
+          "text": "See that empty corporate tower across the canal? Dead for six months—except one window on the top floor lights up after 2 AM."
+        },
+        {
+          "speaker": "Stage Hand",
+          "text": "Word is an ex-architect still uses it as a dead drop."
+        }
+      ],
+      "fareOptions": [
+        {
+          "id": "club_row",
+          "label": "Work the Neon Alley theatre crowd",
+          "fare": 1000,
+          "note": "Fast pickups between downpours."
+        },
+        {
+          "id": "canal_bridge",
+          "label": "Cross the Neon Canal bridge toward the skyline",
+          "fare": 1100,
+          "note": "Empty corporate towers loom across the water."
+        }
+      ],
+      "trainingBrief": "Nisha sets a stopwatch on a wet skylight above the Neon District. 'Wet tar drops people who panic. Time your leaps and duck the sweeps.'",
+      "watcherSign": "From the highest rooftop ledge, you notice one solitary lit window in an otherwise pitch-black corporate office—your future final destination.",
+      "adrianPresence": "High in that lone lit corporate window, a silhouette watches your run across the wet skyline.",
+      "anonymousMessage": "Speed means nothing without control.",
+      "choicePrompt": "You're inches from Nisha's rooftop course record—if you unclip the safety line over the final wet gap.",
+      "choices": [
+        {
+          "id": "finish_cleanly",
+          "label": "Keep the safety line and finish cleanly",
+          "hint": "Control beats a bruised rib.",
+          "trustType": "cooperative",
+          "optionalKey": "day5_finish_cleanly",
+          "fareDelta": 0,
+          "outcome": "You land balanced and silent. Nisha clicks the stopwatch: 'Good. Dead sprinters don't finish shifts.'"
+        },
+        {
+          "id": "skip_safety",
+          "label": "Skip the safety line to beat the course record",
+          "hint": "Prove you don't hesitate.",
+          "trustType": "suspicious",
+          "optionalKey": null,
+          "fareDelta": 0,
+          "outcome": "You beat the clock by a second, skidding hard across gravel. Far across the skyline, a curtain twitches in that single lit window."
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "title": "Day 6: The Room",
+      "skillId": "social",
+      "location": "Zara Khan's Nightclub",
+      "trainer": "Zara Khan",
+      "shiftClock": "10:30 PM",
+      "weather": "Midnight Drizzle · 15°C",
+      "radioChatter": "Business Wire: Hale Meridian CEO Victor Hale spotted at Neon District venues ahead of tomorrow's board vote.",
+      "recap": "That lit window across the canal wasn't empty. Tonight your fares pull up to Zara Khan's velvet rope—where the city's real deals happen.",
+      "farePrompt": "Velvet-rope rain outside Zara's club brings high-end fares and hushed arguments.",
+      "passengerDialogue": [
+        {
+          "speaker": "Club Promoter",
+          "text": "Keep your voice down inside Zara's. Hale's people drink at the back booths, and Victor never forgets a face."
+        },
+        {
+          "speaker": "Club Promoter",
+          "text": "Zara hates rats more than cops—if someone trusts you with a secret tonight, lock it down."
+        }
+      ],
+      "fareOptions": [
+        {
+          "id": "vip_drop",
+          "label": "Handle VIP arrivals at Zara's side entrance",
+          "fare": 1200,
+          "note": "Sharp suits, quiet tips, sharp eyes."
+        },
+        {
+          "id": "late_shift_bar",
+          "label": "Pick up hospitality staff after last call",
+          "fare": 950,
+          "note": "Steady, friendly riders."
+        }
+      ],
+      "trainingBrief": "Zara Khan leans against the velvet alcove. 'A guest at booth four is ready to flip a table. Calm him down and find out what's really eating him.'",
+      "watcherSign": "Victor Hale glides past the booth, drops a generous tip onto the tray, and calls you by your exact name before anyone has introduced you.",
+      "watcherLine": {
+        "speaker": "Victor Hale",
+        "text": "New in town? Good. New people haven't chosen a side."
+      },
+      "adrianPresence": "Even Victor Hale knows your name now—meaning both sides of InfoCity are watching where your loyalties land.",
+      "anonymousMessage": "People reveal more than they say.",
+      "choicePrompt": "Once the guest calms down, he whispers a family debt someone at Hale Meridian is holding over him. Zara asks what he told you.",
+      "choices": [
+        {
+          "id": "protect_secret",
+          "label": "Protect what the guest confided in you",
+          "hint": "Give Zara the summary without exposing his name or debt.",
+          "trustType": "cooperative",
+          "optionalKey": "day6_protect_secret",
+          "allyFlag": "zara",
+          "fareDelta": 0,
+          "outcome": "Zara studies your face for a long beat, then smiles slightly. 'Good. You know how to keep a closed door closed.'"
+        },
+        {
+          "id": "repeat_secret",
+          "label": "Repeat everything the guest confided",
+          "hint": "Trade his secret for approval.",
+          "trustType": "suspicious",
+          "optionalKey": null,
+          "fareDelta": 0,
+          "outcome": "Zara listens, pays out, and grows cold. 'Useful,' she says—and never leaves another ledger open around you."
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "title": "Day 7: The Last Fare",
+      "skillId": "strategy",
+      "location": "Old Quarter Diner",
+      "trainer": "Meera",
+      "shiftClock": "10:40 PM",
+      "weather": "Pre-Midnight Chill · 14°C",
+      "radioChatter": "Dispatch Radio: Seven days of storms finally clearing near dawn—all Old Quarter night cabs report fuel levels before midnight.",
+      "recap": "Six days tested your muscle, driving, eyes, signal sense, nerve, and tongue. Only one skill remains—and at Meera's diner waits the man who drove #729 before you.",
+      "farePrompt": "Day seven settles in with mist and low fuel. Sameer's rent slip is nearly covered.",
+      "passengerDialogue": [
+        {
+          "speaker": "Night Nurse",
+          "text": "Stop at Meera's Diner if you need coffee. Old Imran still sits in the corner booth staring at yellow cabs."
+        },
+        {
+          "speaker": "Night Nurse",
+          "text": "Poor man took one lucrative midnight booking six months ago and lost his whole life by sunrise."
+        }
+      ],
+      "fareOptions": [
+        {
+          "id": "diner_shift",
+          "label": "Work the Old Quarter diner corner until midnight",
+          "fare": 900,
+          "note": "Warm coffee steam through cracked glass."
+        },
+        {
+          "id": "station_last",
+          "label": "Catch the last express before stopping by Meera's",
+          "fare": 1050,
+          "note": "Enough to settle garage rent with change to spare."
+        }
+      ],
+      "trainingBrief": "Meera slides three route tickets onto the laminate counter beside a thermos. 'Three fares, limited fuel, one night. You can't serve them all. Plan the smartest run.'",
+      "watcherSign": "At the corner booth sits a quiet regular with worn cuffs: Imran Qureshi. He watches your cab keys on the counter and leans close.",
+      "watcherLine": {
+        "speaker": "Imran Qureshi",
+        "text": "Someone offers you one big night, ask what happened to the last driver."
+      },
+      "adrianPresence": "Seven days of quiet evaluation are nearly over. Tonight, the watcher stops watching from the curb and picks up the phone.",
+      "anonymousMessage": "The right decision can change everything.",
+      "choicePrompt": "Imran's coffee is cold and his plate is empty. Your dispatch radio crackles with one last late fare nearby.",
+      "choices": [
+        {
+          "id": "pay_imran",
+          "label": "Pay for Imran's meal (₹250) and stay to listen",
+          "hint": "Miss one fare, hear what happened six months ago.",
+          "trustType": "cooperative",
+          "optionalKey": "day7_pay_imran",
+          "allyFlag": "meera_imran",
+          "fareDelta": -250,
+          "outcome": "Imran warms his hands around a fresh plate and speaks low: 'Watch the payout account. If they wire it digitally, it's registered in the driver's name so you take the fall as the thief. Demand cash.'"
+        },
+        {
+          "id": "leave_for_fare",
+          "label": "Leave quickly to catch the late fare",
+          "hint": "Pocket the extra ₹900 before midnight.",
+          "trustType": "neutral",
+          "optionalKey": null,
+          "fareDelta": 900,
+          "outcome": "You wave to Meera and pull back into the rain for ₹900. By the time you return, the corner booth is empty."
+        }
+      ]
+    }
+  ],
+  "theCall": {
+    "title": "11:00 PM · The Call",
+    "weather": "Steady Night Rain · 14°C",
+    "radioChatter": "InfoCity Dispatch: Midnight curfew on Downtown freight lanes. Unmarked silver sedan cleared at Old Quarter checkpoint.",
+    "intro": "Back in the room above Sameer's garage, you count seven days of crumpled fares on the table. Your phone rings from a blocked number.",
+    "dialogue": [
+      {
+        "speaker": "Unknown Caller",
+        "text": "Are you available tonight?"
+      },
+      {
+        "speaker": "Player",
+        "text": "Depends. Where are we going?"
+      },
+      {
+        "speaker": "Unknown Caller",
+        "text": "Seven destinations. One night. ₹25,000."
+      },
+      {
+        "speaker": "Player",
+        "text": "Why me?"
+      },
+      {
+        "speaker": "Unknown Caller",
+        "text": "Because you've spent the last seven days preparing for something you don't even know about."
+      }
+    ],
+    "arrival": "Down on the slick tarmac, the silver sedan pulls up. A man steps out, opens your taxi's rear door, and climbs in carrying a locked briefcase.",
+    "adrianLine": "Good evening. We have a long night ahead of us.",
+    "clock": "11:00 PM"
+  },
+  "act2Missions": [
+    {
+      "mission": 1,
+      "time": "11:00 PM",
+      "weather": "Warehouse Downpour · 14°C",
+      "radioChatter": "Security Channel: Private patrol units sweeping Old Quarter Pier 4 sheds—motion sensors tripped ahead of schedule.",
+      "title": "Mission 1: The Wrong Address",
+      "skillId": "strength",
+      "recap": "Adrian Vale just stepped out of the silver sedan into your back seat with a locked briefcase and ₹25,000 on the line. First stop: a supposedly empty warehouse.",
+      "brief": "The first address is a warehouse that should be empty. Inside, steel shelves have been pulled down and two guards are sweeping beams for the same prize: a courier's lockbox.",
+      "skillPayoffText": "High strength lets you pry open a shortcut through a jammed loading door.",
+      "evidenceTitle": "Evidence 1",
+      "evidenceSummary": "A ledger of payments marked only with initials.",
+      "dialogue": [
+        {
+          "speaker": "Player",
+          "text": "You said address. You didn't say guards."
+        },
+        {
+          "speaker": "Adrian",
+          "text": "I didn't know they'd be early. That worries me."
+        }
+      ],
+      "trustDialogue": {
+        "guarded": "Adrian stays silent, watching the warehouse mirrors instead of answering.",
+        "neutral": "Adrian taps the locked briefcase twice, checking his watch.",
+        "open": "Adrian lowers his voice: 'If they were tipped off early, someone inside Hale Meridian already knows a courier moved tonight.'"
+      },
+      "debriefDialogue": {
+        "clean_open": "Adrian inspects the intact ledger initials: 'Clean extraction. Maybe Sameer's old cab finally has the right driver.'",
+        "clean_neutral": "Adrian locks the ledger inside his briefcase without a word, nodding once.",
+        "clean_guarded": "Adrian snatches the ledger before you can read the initials: 'Keep your eyes on the mirror, not the pages.'",
+        "damaged": "Adrian frowns at the torn, rain-soaked ledger corners: 'Half these initials are smeared. We lost minutes we didn't have.'"
+      }
+    },
+    {
+      "mission": 2,
+      "time": "11:50 PM",
+      "weather": "Slick Asphalt & Sirens · 14°C",
+      "radioChatter": "APB Alert: Stolen corporate property reported in a yellow-and-black cab matching plate NV-729. Private patrols converging Downtown.",
+      "title": "Mission 2: The City Chase",
+      "skillId": "driving",
+      "recap": "The warehouse lockbox held a ledger of initials—and someone inside Hale Meridian tipped off the guards. Now a fake stolen-item alert puts every patrol on your plate.",
+      "brief": "A citywide alert reports a stolen item in a taxi matching your plate. Hale's private security joins the search across InfoCity.",
+      "skillPayoffText": "High driving reveals Elena's route under the flyover—a safe, clean run that keeps the police uninvolved.",
+      "evidenceTitle": "Evidence 2",
+      "evidenceSummary": "Sameer calls about a second tracker under your bumper. Its serial number belongs to Hale Meridian.",
+      "dialogue": [
+        {
+          "speaker": "Adrian",
+          "text": "I don't need someone who knows every road. I need someone who knows when to change direction."
+        }
+      ],
+      "trustDialogue": {
+        "guarded": "Adrian grips the headrest: 'Keep your eyes off my mirror and drive.'",
+        "neutral": "Adrian checks the police scanner frequency without comment.",
+        "open": "Adrian exhales as sirens fade behind the flyover: 'Elena taught you well. That saved us both.'"
+      },
+      "debriefDialogue": {
+        "clean_open": "Adrian listens to Sameer's phone call: 'A Hale Meridian serial under your bumper. That confirms Victor's people tagged you too.'",
+        "clean_neutral": "Adrian glances at the fading blue lights behind you: 'Clean break. Take the alley behind the courthouse.'",
+        "clean_guarded": "Adrian stares straight ahead: 'Don't talk to your mechanic on an open line again.'",
+        "damaged": "Smoke curls off the brakes as Adrian checks his watch: 'Scraped fenders draw eyes. That detour cost us precious time.'"
+      }
+    },
+    {
+      "mission": 3,
+      "time": "12:40 AM",
+      "weather": "Cold Rain · 13°C",
+      "radioChatter": "Press Band: City council zoning inquiry delayed indefinitely following key witness withdrawal.",
+      "title": "Mission 3: The Missing Connection",
+      "skillId": "detective",
+      "recap": "Sameer found a second Hale Meridian tracker under your bumper—proving two factions are tracking your cab. Next stop: Maya Sen's dusty detective agency.",
+      "brief": "Maya Sen is waiting at the dusty detective agency. She and Adrian clearly know each other, and she is not pleased. On her desk lie a ledger page, a hotel receipt, and a photograph of a closed bakery.",
+      "skillPayoffText": "High detective skill spots Adrian's own handwriting on the oldest file.",
+      "evidenceTitle": "Evidence 3",
+      "evidenceSummary": "The pattern of coercion: each item belongs to someone who changed a public decision within a week of being visited by the same Hale employee.",
+      "dialogue": [
+        {
+          "speaker": "Maya Sen",
+          "text": "A clue is only useful when you know what question to ask. Here's mine. Why is he helping you find this?"
+        }
+      ],
+      "trustDialogue": {
+        "guarded": "Adrian refuses to step past the doorway while Maya watches.",
+        "neutral": "Adrian keeps his eyes on the desk files, jaw tight.",
+        "open": "Adrian murmurs before leaving: 'Maya wants the truth printed tomorrow. She doesn't care who burns with it.'"
+      },
+      "debriefDialogue": {
+        "clean_open": "Adrian steps back into the rain quietly: 'Maya's right to ask questions. Just make sure you know what happens if she prints half a story.'",
+        "clean_neutral": "Adrian folds the coercion summary into the case folder without meeting Maya's eyes.",
+        "clean_guarded": "Adrian pulls his collar up as Maya watches you leave: 'Remember who's paying for tonight's meter.'",
+        "damaged": "Maya shakes her head as pages scatter: 'Incomplete timestamps won't survive Victor's lawyers—you rushed the desk.'"
+      }
+    },
+    {
+      "mission": 4,
+      "time": "1:30 AM",
+      "weather": "Static Haze & Rain · 13°C",
+      "radioChatter": "Sub-band Relay: Encrypted burst packet routed from defunct cab account #729 toward Kabir's basement node.",
+      "title": "Mission 4: The Digital Ghost",
+      "skillId": "digital",
+      "recap": "Maya proved Hale Meridian coerces officials and shopkeepers into flipping decisions—and clearly knows Adrian's past. Next stop: Kabir Rao's basement tech lab.",
+      "brief": "Kabir has received an encrypted message from an account deleted six months ago. Decode the three-layer cipher using the fare meter pattern from Day 4.",
+      "skillPayoffText": "High digital skill recovers the hidden file creator tag: A. Vale.",
+      "evidenceTitle": "Evidence 4",
+      "evidenceSummary": "Records linking all seven locations. The name Project Lantern appears for the first time—alongside a voice note from Imran: 'If you're hearing this, he found another one.'",
+      "dialogue": [
+        {
+          "speaker": "Kabir Rao",
+          "text": "The system isn't broken. You're just asking it the wrong question. Try asking who built it."
+        }
+      ],
+      "confrontationPrompt": "The decoded packet stares back from Kabir's monitor: PROJECT LANTERN—and Imran's voice note warning that Adrian found another driver. Press Adrian now, or hold your cards?",
+      "confrontationOptions": [
+        {
+          "id": "press_adrian",
+          "label": "Confront Adrian about building the filing system",
+          "trustType": "suspicious",
+          "dialogue": [
+            {
+              "speaker": "Player",
+              "text": "You seem to know a lot about me."
+            },
+            {
+              "speaker": "Adrian",
+              "text": "I know enough."
+            },
+            {
+              "speaker": "Player",
+              "text": "Who are you?"
+            },
+            {
+              "speaker": "Adrian",
+              "text": "Someone who doesn't have the luxury of explaining everything."
+            }
+          ],
+          "note": "Adrian admits he built Project Lantern's filing system—and nothing more."
+        },
+        {
+          "id": "stay_quiet",
+          "label": "Memorize the creator tag and stay quiet for now",
+          "trustType": "neutral",
+          "dialogue": [
+            {
+              "speaker": "Adrian",
+              "text": "We have three stops left. Back in the cab."
+            }
+          ],
+          "note": "You pocket the name Project Lantern without tipping your hand."
+        }
+      ],
+      "trustDialogue": {
+        "guarded": "Adrian locks the car doors before you climb back in.",
+        "neutral": "Adrian stares out at the wet neon without speaking.",
+        "open": "Adrian says quietly: 'I designed Lantern to audit debts, not crush people. When I saw what Victor turned it into, I walked out.'"
+      },
+      "debriefDialogue": {
+        "clean_open": "Adrian stares at the decoded Lantern index: 'Six months ago, Imran panicked halfway through. You didn't.'",
+        "clean_neutral": "Adrian watches the monitor go black: 'Project Lantern connects every stop tonight. Keep moving.'",
+        "clean_guarded": "Adrian shuts the laptop lid before Kabir can print a copy: 'We're behind schedule.'",
+        "damaged": "Packet errors corrupt half the voice-note header—Imran's warning breaks into static."
+      }
+    },
+    {
+      "mission": 5,
+      "time": "2:20 AM",
+      "weather": "Sweeping Rooftop Fog · 12°C",
+      "radioChatter": "Aerial Patrol: Helicopter spotlight sweep active over Neon District Sector 4 rooftops.",
+      "title": "Mission 5: The Rooftop Escape",
+      "skillId": "agility",
+      "recap": "You learned the archive's real name—Project Lantern—and heard Imran's ghost voice from six months ago. Adrian built Lantern's filing system. Now the index drive sits on Nisha's rooftop.",
+      "brief": "A drive holding Lantern's index is hidden inside a rooftop antenna housing on Nisha's course. Security seals the stairwell behind you—cross the wet rooftops under sweeping searchlights.",
+      "skillPayoffText": "High agility opens a faster upper line that avoids being photographed by roof cameras.",
+      "evidenceTitle": "Evidence 5",
+      "evidenceSummary": "The Lantern index drive.",
+      "dialogue": [
+        {
+          "speaker": "Adrian (into phone)",
+          "text": "No. The driver doesn't need to know."
+        }
+      ],
+      "trustDialogue": {
+        "guarded": "Adrian snaps his phone shut the moment your door opens.",
+        "neutral": "Adrian pockets his phone and checks the index drive seal.",
+        "open": "Adrian glances at your soaked jacket: 'Keep moving. Only two stops left before dawn.'"
+      },
+      "debriefDialogue": {
+        "clean_open": "Adrian checks the dry index drive: 'No roof camera caught your face. That buys us room at the club.'",
+        "clean_neutral": "Adrian slips the drive into the briefcase compartment and checks the clock: '3:10 AM. Zara's.'",
+        "clean_guarded": "Adrian ends his call abruptly as you drop onto the street: 'Get in. Don't ask about the phone.'",
+        "damaged": "You slide down the fire escape bruised and soaked—a security strobe flashed across the rooftop edge."
+      }
+    },
+    {
+      "mission": 6,
+      "time": "3:10 AM",
+      "weather": "Neon Mist · 12°C",
+      "radioChatter": "Nightclub District: VIP vehicles clearing back alley behind Zara's Club ahead of early board briefing.",
+      "title": "Mission 6: The Informant",
+      "skillId": "social",
+      "recap": "You pulled Lantern's index drive off the rooftop—and caught Adrian whispering on the phone: 'No. The driver doesn't need to know.' Now Zara Khan holds Victor Hale's own words.",
+      "brief": "Zara has closed the club. She knows who meets whom—but she trusts nobody who arrives with Adrian.",
+      "skillPayoffText": "High social skill gets the full story: Adrian has been negotiating with Hale's board. If Victor falls, someone has to run what he built.",
+      "evidenceTitle": "Evidence 6",
+      "evidenceSummary": "A recording of Victor Hale giving instructions.",
+      "dialogue": [
+        {
+          "speaker": "Zara Khan",
+          "text": "Everyone wants information. Very few people know how to earn it."
+        }
+      ],
+      "trustDialogue": {
+        "guarded": "Adrian waits outside by the curb, engines idling.",
+        "neutral": "Adrian checks the briefcase clasp as you slide back in.",
+        "open": "Adrian asks evenly: 'Did Zara give you the tape—or did she try to sell me out too?'"
+      },
+      "debriefDialogue": {
+        "clean_open": "Adrian pockets Victor's instruction tape: 'With Victor's own voice on record, the board won't protect him.'",
+        "clean_neutral": "Adrian listens to ten seconds of Victor's recording and nods once toward the diner.",
+        "clean_guarded": "Adrian eyes you suspiciously through the rearview mirror: 'You spent too long inside with Zara.'",
+        "damaged": "Zara's club door clicks shut behind you—you left with only fragments of the tape and lost valuable time."
+      }
+    },
+    {
+      "mission": 7,
+      "time": "4:00 AM",
+      "weather": "Pre-Dawn Rain · 11°C",
+      "radioChatter": "InfoCity 94.3 FM: Emergency board session called at Hale Meridian Tower for 7:00 AM. Dawn fog clearing over the Old Quarter.",
+      "title": "Mission 7: The Final Destination",
+      "skillId": "strategy",
+      "recap": "Six pieces gathered—and Zara's warning exposed Adrian's quiet talks with Hale's board. One final stop remains before 4:45 AM: Meera's diner, where Victor Hale himself is waiting.",
+      "brief": "The last address is Meera's diner. It is dark, and Victor Hale is sitting alone in the corner booth with one cup of coffee. He offers ₹5,00,000, a new car, and a job in exchange for the evidence.",
+      "skillPayoffText": "High strategy lets you secretly create an evidence backup without Victor or Adrian noticing.",
+      "evidenceTitle": "Evidence 7",
+      "evidenceSummary": "A live audio recording of Victor Hale's bribe offer (only captured if you choose to record it).",
+      "dialogue": [
+        {
+          "speaker": "Victor Hale",
+          "text": "People think the truth changes everything. Usually, it only changes who controls the story. Ask your passenger who he wants controlling it."
+        }
+      ],
+      "trustDialogue": {
+        "guarded": "Adrian waits by the diner door, hand on the handle.",
+        "neutral": "Adrian watches Victor through the rain-streaked glass.",
+        "open": "Adrian murmurs: 'Don't listen to him. Five lakhs buys your silence—and owns your name forever.'"
+      },
+      "debriefDialogue": {
+        "clean_open": "Adrian exhales as you pull away from the diner: 'One final stop. The tower across the canal—where you watched from the roof on Day 5.'",
+        "clean_neutral": "Adrian checks the dashboard clock: '4:45 AM is fifteen minutes away. Drive to the empty tower.'",
+        "clean_guarded": "Adrian says coldly: 'You spoke too long with Victor. Take us to the abandoned office now.'",
+        "damaged": "Victor's security sedan lingers behind you as you clear the diner block—something in that booth tipped him off."
+      }
+    }
+  ],
+  "act3": {
+    "time": "4:45 AM",
+    "weather": "First Light & Clearing Rain · 11°C",
+    "radioChatter": "InfoCity Dawn Bulletin: All-night storm system breaking. Early morning streetcars resuming across Downtown.",
+    "title": "Act III: The City Remembers",
+    "subtitle": "Seven Photographs",
+    "arrival": "The taxi stops beneath the abandoned corporate tower—the lone lit window you saw on Day 5. Adrian asks you to carry the briefcase inside and open it.",
+    "sevenPhotos": "Inside lie seven glossy photographs: the gym, the circuit, the agency, the lab, the rooftop, the club, and the diner. You are in every single one.",
+    "dialogue": [
+      {
+        "speaker": "Player",
+        "text": "You were watching me?"
+      },
+      {
+        "speaker": "Adrian",
+        "text": "Not just watching. Evaluating."
+      },
+      {
+        "speaker": "Player",
+        "text": "What is all this?"
+      },
+      {
+        "speaker": "Adrian",
+        "text": "Seven locations. Seven challenges. Seven opportunities to prove yourself. We needed someone who could think, adapt, observe and make decisions under pressure."
+      }
+    ],
+    "eighthPhoto": "Under the seven photographs lies an eighth, turned face down. You flip it over: Imran Qureshi standing beside the exact same yellow-and-black taxi. You have been driving his car all week.",
+    "challengeDialogue": [
+      {
+        "speaker": "Player",
+        "text": "You don't want to destroy it. You want his chair."
+      },
+      {
+        "speaker": "Adrian",
+        "text": "Someone will sit in it. Would you rather it was a man who regrets building it?"
+      }
+    ],
+    "imranWarningReturn": "Imran's quiet voice from the diner echoes back: the ₹25,000 payout account is registered in the driver's name—taking the wire makes you look like the thief.",
+    "endings": {
+      "A": {
+        "id": "complete_assignment",
+        "title": "Ending A: Complete the Assignment",
+        "summary": "You hand over the briefcase and take the ₹25,000.",
+        "withWarning": "Remembering Imran's warning, you refuse the account transfer and insist on unmarked cash. A week later, Victor resigns for 'health reasons'. The city celebrates quietly. Then your phone chimes with a photograph of your own front door—and a message: 'Are you available tonight?' Project Lantern has a new owner.",
+        "withoutWarning": "You accept the ₹25,000 wire transfer into the account Adrian provides. A week later, Victor resigns quietly—and the payment trail leads straight back to your name. The final shot shows red-and-blue police lights strobing outside Sameer's garage."
+      },
+      "B": {
+        "id": "reveal_truth",
+        "title": "Ending B: Reveal the Truth",
+        "summary": "You refuse to hand over the future of Project Lantern and transmit the evidence package to Maya Sen.",
+        "outcomes": {
+          "full_truth": {
+            "label": "Full Truth (6–7 Clean Evidence)",
+            "text": "Every piece holds up under scrutiny. Victor Hale is arrested, Project Lantern is dismantled in full daylight, Adrian's hidden architecture is exposed, and Imran Qureshi gets his licence and his name back. At dawn, you collect an ordinary fare. The radio reads Victor's name. Your meter reads zero."
+          },
+          "partial_truth": {
+            "label": "Partial Truth (3–5 Clean Evidence)",
+            "text": "Enough clean records survive to force an official inquiry into Hale Meridian Group—but gaps in the damaged files let Victor stay free on bail while Adrian disappears into the city rain."
+          },
+          "buried_story": {
+            "label": "Buried Story (0–2 Clean Evidence)",
+            "text": "Too many files were damaged or incomplete. Hale Meridian's lawyers dismiss the leak as rumour. Maya Sen promises to keep digging, while unfamiliar sedans now idle outside your block. You are being watched."
+          }
+        }
+      },
+      "C": {
+        "id": "walk_away",
+        "title": "Ending C: Walk Away",
+        "summary": "You leave both the briefcase and the ₹25,000 on the desk, take your keys, and drive out into the pale dawn.",
+        "text": "You are safe, for now. Back at the garage, Sameer looks at your exhausted eyes and asks how the night went. 'Long,' you tell him. Days later, a young driver pulls up at the garage in a freshly painted taxi, asking about a well-dressed man who offered ₹25,000.",
+        "closingTag": "THE NIGHT IS OVER. YOUR STORY IS NOT."
+      }
+    }
+  }
+}

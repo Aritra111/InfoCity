@@ -1,0 +1,112 @@
+{
+  "caseId": "CASE-NC-04",
+  "caseTitle": "The Midnight Dispatch · Cab #729",
+  "classification": "GLOVEBOX DOSSIER · INFOCITY",
+  "headline": "Six Months Ago, Driver #729 Vanished Mid-Shift",
+  "openingSummary": "Tucked inside the glovebox beneath Sameer's rent slip is a folded newspaper clipping and an older taxi registration. Six months ago, a night driver lost his licence, his home, and his name after accepting one mysterious all-night booking. Meanwhile, whispers around Hale Meridian Group link quiet payoffs to forced business closures across InfoCity.",
+  "objectives": [
+    {
+      "id": "obj_fares",
+      "title": "Cover Garage Rent (₹3,500)",
+      "detail": "Pick up daily taxi fares across 7 shifts in InfoCity."
+    },
+    {
+      "id": "obj_skills",
+      "title": "Master All 7 Street Skills",
+      "detail": "Train with district contacts (Lv 1–3). High skill unlocks crucial routes & clues later."
+    },
+    {
+      "id": "obj_watchers",
+      "title": "Track the Watchers",
+      "detail": "Log every surveillance sighting, anonymous message, and suspicious offer."
+    }
+  ],
+  "act2BriefUpdate": "The unknown caller is Adrian Vale. The night's seven destinations hold fragmented proof of Project Lantern—a private archive of debts, recordings, and blackmail run by Victor Hale inside Hale Meridian Group.",
+  "personsOfInterest": [
+    {
+      "id": "sameer",
+      "name": "Sameer",
+      "role": "Garage Mechanic · Old Quarter",
+      "unlock": "creation",
+      "bio": "Rents you the room above his bay and the yellow-and-black cab. Knows the city's back alleys and stays loyal to drivers who earn his respect."
+    },
+    {
+      "id": "rohan",
+      "name": "Rohan",
+      "role": "Strength Trainer · Old Quarter Gym",
+      "unlock": "day1",
+      "bio": "Runs late-night conditioning drills with tractor tyres and concrete stairwells. Keeps his head down when unmarked sedans idle outside."
+    },
+    {
+      "id": "elena",
+      "name": "Elena",
+      "role": "Circuit Driver · Downtown",
+      "unlock": "day2",
+      "bio": "Teaches drivers to read traffic three cars ahead. Knows every flyover and blind underpass in Downtown."
+    },
+    {
+      "id": "dev",
+      "name": "Dev",
+      "role": "Private Investigator · Agency",
+      "unlock": "day3",
+      "bio": "Veteran investigator tracking stolen bags and forged statements from a cramped, lamp-lit desk."
+    },
+    {
+      "id": "maya",
+      "name": "Maya Sen",
+      "role": "Investigative Reporter / Contact",
+      "unlock": "day3",
+      "bio": "Seen circling Hale Meridian Tower on Dev's map. Searching for hard, clean proof to dismantle Victor Hale's coercion network."
+    },
+    {
+      "id": "kabir",
+      "name": "Kabir Rao",
+      "role": "Signal Analyst · Basement Tech Lab",
+      "unlock": "day4",
+      "bio": "Decodes fare-meter telemetry and deleted accounts. Spots hidden transmitters before anyone else."
+    },
+    {
+      "id": "nisha",
+      "name": "Nisha",
+      "role": "Rooftop Runner · Neon District",
+      "unlock": "day5",
+      "bio": "Trains reflexes across wet Neon District skylights overlooking InfoCity's corporate towers."
+    },
+    {
+      "id": "zara",
+      "name": "Zara Khan",
+      "role": "Nightclub Owner · Neon District",
+      "unlock": "day6",
+      "bio": "Knows every broker and board member who passes through her VIP booths—and trusts only those who keep secrets."
+    },
+    {
+      "id": "victor",
+      "name": "Victor Hale",
+      "role": "Executive · Hale Meridian Group",
+      "unlock": "day6",
+      "bio": "Polished, patient, and dangerously observant. Runs Project Lantern to steer officials and businesses without ever making an open threat."
+    },
+    {
+      "id": "meera",
+      "name": "Meera",
+      "role": "Diner Owner · Old Quarter",
+      "unlock": "day7",
+      "bio": "Runs the all-night corner diner where cabbies refuel and rumors settle over black coffee."
+    },
+    {
+      "id": "imran",
+      "name": "Imran Qureshi",
+      "role": "Former Driver #729 · Old Quarter",
+      "unlock": "day7",
+      "bio": "The driver Adrian hired six months ago. Unprepared and caught halfway, he lost his licence, home, and name."
+    },
+    {
+      "id": "adrian",
+      "name": "Adrian Vale",
+      "role": "The Passenger · Former Architect",
+      "unlock": "the_call",
+      "bio": "The man in the silver sedan offering ₹25,000 for seven midnight stops. Designed Lantern's filing system—and may want more than justice."
+    }
+  ]
+}
+

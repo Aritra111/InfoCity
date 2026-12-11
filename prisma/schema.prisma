@@ -1,0 +1,159 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         String    @default("ADMIN")
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  sessions     Session[]
+}
+
+model Session {
+  id           String    @id @default(cuid())
+  userId       String
+  tokenHash    String    @unique
+  expiresAt    DateTime
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  lastActivity DateTime  @default(now())
+  revokedAt    DateTime?
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Team {
+  id                  String     @id @default(cuid())
+  name                String
+  teamCode            String     @unique
+  rollNo              String?
+  pin                 String
+  rawPin              String?
+  leaderName          String?
+  email               String?
+  phone               String?
+  institution         String?
+  batch               String?
+  department          String?
+  year                String?
+  isActive            Boolean    @default(true)
+  activeSessionId     String?
+  lastActiveAt        DateTime?
+  phase               String     @default("title")
+  currentDay          Int        @default(1)
+  currentMission      Int        @default(1)
+  driverName          String?
+  plateNumber         String?
+  money               Int        @default(0)
+  trust               Int        @default(50)
+  trainingPoints      Float      @default(0)
+  missionPoints       Float      @default(0)
+  optionalPoints      Float      @default(0)
+  totalScore          Int        @default(0)
+  cleanEvidenceCount  Int        @default(0)
+  totalMissionMinutes Int        @default(0)
+  rankTitle           String     @default("Night Rookie")
+  selectedEnding      String?
+  endingBOutcome      String?
+  shiftStartedAt      DateTime?
+  shiftDurationSec    Int        @default(0)
+  gameStateJson       String?
+  status              String     @default("registered")
+  completedAt         DateTime?
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
+  stageLogs           StageLog[]
+}
+
+model StageLog {
+  id                   String   @id @default(cuid())
+  teamId               String
+  stageType            String   // "training" | "mission"
+  stageNumber          Int      // 1..7
+  skillId              String
+  title                String
+  success              Int
+  timeOrQuality        Int
+  mistakesAvoided      Int
+  rating               Float
+  points               Float
+  skillLevel           Int?
+  clean                Boolean?
+  minutesSpent         Int?
+  skillPayoffTriggered Boolean?
+  note                 String?
+  submittedAt          DateTime @default(now())
+  team                 Team     @relation(fields: [teamId], references: [id], onDelete: Cascade)
+
+  @@unique([teamId, stageType, stageNumber])
+}
+
+model ShiftRound {
+  id           Int     @id @default(autoincrement())
+  act          Int     // 1 = Act I Day, 2 = Act II Mission
+  stageNumber  Int     // 1..7
+  skillId      String
+  title        String
+  location     String
+  npcName      String
+  shiftClock   String
+  briefingNote String  @default("")
+  isActive     Boolean @default(true)
+
+  @@unique([act, stageNumber])
+}
+
+model ScoringConfig {
+  id                     Int     @id @default(autoincrement())
+  successWeight          Float   @default(0.6)
+  timeOrQualityWeight    Float   @default(0.25)
+  mistakesAvoidedWeight  Float   @default(0.15)
+  level2MinRating        Int     @default(50)
+  level3MinRating        Int     @default(80)
+  cleanEvidenceMinRating Int     @default(60)
+  pointsPerTrainingDay   Int     @default(50)
+  pointsPerNightMission  Int     @default(70)
+  maxTrainingPoints      Int     @default(350)
+  maxMissionPoints       Int     @default(490)
+  maxOptionalPoints      Int     @default(160)
+  maxTotalScore          Int     @default(1000)
+  startingTrust          Int     @default(50)
+  cooperativeGain        Int     @default(5)
+  suspiciousLoss         Int     @default(10)
+  active                 Boolean @default(true)
+}
+
+model GameControl {
+  id                 Int     @id @default(autoincrement())
+  gameStatus         String  @default("active") // "active" | "paused" | "ended"
+  maxUnlockedAct     Int     @default(3) // 1, 2, or 3
+  leaderboardEnabled Boolean @default(false)
+  allowReplay        Boolean @default(false)
+}
+
+model Announcement {
+  id        String   @id @default(cuid())
+  title     String
+  message   String
+  urgency   String   @default("INFO") // "INFO" | "WARNING" | "EMERGENCY"
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  teamId    String?
+  action    String
+  details   String?
+  timestamp DateTime @default(now())
+}
+

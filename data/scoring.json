@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "gameTitle": "The Night Shift",
+    "studio": "OPTIX",
+    "currencySymbol": "₹",
+    "notes": "Edit these values to rebalance ratings, skill thresholds, trust bands, and the 1,000-point scoring split."
+  },
+  "weights": {
+    "success": 0.6,
+    "timeOrQuality": 0.25,
+    "mistakesAvoided": 0.15
+  },
+  "skillThresholds": {
+    "level2MinRating": 50,
+    "level3MinRating": 80
+  },
+  "cleanEvidenceMinRating": 60,
+  "pointsPerTrainingDay": 50,
+  "pointsPerNightMission": 70,
+  "maxTrainingPoints": 350,
+  "maxMissionPoints": 490,
+  "maxOptionalPoints": 160,
+  "maxTotalScore": 1000,
+  "trust": {
+    "starting": 50,
+    "min": 0,
+    "max": 100,
+    "cooperativeGain": 5,
+    "suspiciousOrViolentLoss": 10,
+    "bands": [
+      {
+        "id": "guarded",
+        "label": "Guarded",
+        "min": 0,
+        "max": 39,
+        "summary": "Adrian keeps his distance and reveals the minimum."
+      },
+      {
+        "id": "neutral",
+        "label": "Neutral",
+        "min": 40,
+        "max": 69,
+        "summary": "Adrian stays professional, watching every decision."
+      },
+      {
+        "id": "open",
+        "label": "Open",
+        "min": 70,
+        "max": 100,
+        "summary": "Adrian lets his guard slip and shares extra context."
+      }
+    ]
+  },
+  "titles": [
+    {
+      "minScore": 800,
+      "title": "City Legend",
+      "tagline": "You read every street, every shadow, and every motive in InfoCity."
+    },
+    {
+      "minScore": 500,
+      "title": "Night Driver",
+      "tagline": "Steady hands through rain and crossfire. InfoCity knows your plates."
+    },
+    {
+      "minScore": 0,
+      "title": "Night Rookie",
+      "tagline": "You survived the night shift, though the city still holds its cards close."
+    }
+  ],
+  "endingBThresholds": {
+    "fullTruthMinClean": 6,
+    "partialTruthMinClean": 3
+  },
+  "optionalPointsBreakdown": {
+    "day1_walk_away": {
+      "label": "Walked away from the fight outside the gym",
+      "points": 10
+    },
+    "day2_keep_safe": {
+      "label": "Kept the Downtown passenger safe",
+      "points": 10
+    },
+    "day3_return_wallet": {
+      "label": "Returned the lost wallet (Maya's notice)",
+      "points": 10
+    },
+    "day4_leave_tracker": {
+      "label": "Left the fare-meter tracker for Kabir to trace",
+      "points": 10
+    },
+    "day5_finish_cleanly": {
+      "label": "Finished the Neon District rooftop cleanly",
+      "points": 10
+    },
+    "day6_protect_secret": {
+      "label": "Protected the nightclub guest's secret",
+      "points": 10
+    },
+    "day7_pay_imran": {
+      "label": "Paid for Imran's meal and listened",
+      "points": 10
+    },
+    "imran_warning_payoff": {
+      "label": "Heeded Imran's warning about the payment trap",
+      "points": 20
+    },
+    "mission4_creator_recovered": {
+      "label": "Recovered Project Lantern creator tag (A. Vale)",
+      "points": 15
+    },
+    "mission6_full_story": {
+      "label": "Learned Adrian's board negotiation from Zara",
+      "points": 15
+    },
+    "mission7_secret_backup": {
+      "label": "Created a secret evidence backup in the diner",
+      "points": 20
+    },
+    "mission7_record_victor": {
+      "label": "Recorded Victor Hale's bribe offer",
+      "points": 20
+    }
+  },
+  "day1WalkAwayStrategyBonus": 10,
+  "missionTime": {
+    "baseMinutesPerMission": 10,
+    "maxPenaltyMinutesPerMission": 10
+  },
+  "economy": {
+    "garageRentDue": 3500,
+    "imranMealCost": 250,
+    "adrianNightOffer": 25000,
+    "victorOfferAmount": 500000
+  }
+}
+

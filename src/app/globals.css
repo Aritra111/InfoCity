@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "../styles/night-shift.css";
+
+:root {
+  --vice-gold: #FACC15;
+  --vice-amber: #FF9F43;
+  --vice-pink: #FF4D8D;
+  --vice-purple: #A855F7;
+  --vice-cyan: #00E5FF;
+  --bg-deep: #070913;
+  --bg-midnight: #0E1528;
+  --bg-panel: rgba(10, 14, 28, 0.86);
+  --bg-card: rgba(17, 24, 46, 0.8);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #070913;
+  color: #f8fafc;
+  font-family: var(--font-geist-sans), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Signature Sunset-to-Neon Display Gradient */
+.vice-gradient-text {
+  background: linear-gradient(95deg, #ffffff 0%, #facc15 28%, #ff6b9d 56%, #c084fc 78%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 28px rgba(255, 77, 141, 0.25));
+}
+
+.vice-cta-btn {
+  background: linear-gradient(95deg, #facc15 0%, #ff5e8e 52%, #22d3ee 100%);
+  color: #060913;
+  font-weight: 900;
+  box-shadow: 0 10px 32px rgba(255, 94, 142, 0.32), 0 0 24px rgba(34, 211, 238, 0.2);
+  transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.vice-cta-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 14px 38px rgba(255, 94, 142, 0.45), 0 0 32px rgba(34, 211, 238, 0.35);
+}
+
+.vice-cta-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Subtle palm sway */
+@keyframes palmSway {
+  0%, 100% {
+    transform: rotate(-1.4deg) skewX(-0.5deg);
+  }
+  50% {
+    transform: rotate(1.6deg) skewX(0.6deg);
+  }
+}
+
+.palm-sway-left {
+  transform-origin: bottom left;
+  animation: palmSway 9s ease-in-out infinite;
+}
+
+.palm-sway-right {
+  transform-origin: bottom right;
+  animation: palmSway 11s ease-in-out infinite reverse;
+}
+
+/* Moving Cab #729 cruising across the wet avenue */
+@keyframes cabCruise {
+  0% {
+    transform: translateX(-340px);
+  }
+  100% {
+    transform: translateX(calc(100vw + 360px));
+  }
+}
+
+@keyframes cabBounce {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-1.8px);
+  }
+}
+
+@keyframes wheelSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.moving-cab-track {
+  animation: cabCruise 20s linear infinite;
+  will-change: transform;
+}
+
+.moving-cab-body {
+  animation: cabBounce 0.45s ease-in-out infinite;
+}
+
+.cab-wheel-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wheelSpin 0.42s linear infinite;
+}
+
+/* Distant oncoming silhouette car */
+@keyframes oncomingCar {
+  0% {
+    transform: translateX(calc(100vw + 240px));
+  }
+  100% {
+    transform: translateX(-280px);
+  }
+}
+
+.oncoming-car-track {
+  animation: oncomingCar 14s linear infinite;
+  animation-delay: -5s;
+  will-change: transform;
+}
+
+/* Upgrade game buttons & panels to harmonize with Vice Sunset-to-Neon */
+.scene-panel {
+  border-color: rgba(255, 77, 141, 0.25);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78), 0 0 42px rgba(168, 85, 247, 0.12);
+}
+
+.top-hud {
+  background: rgba(7, 9, 19, 0.88);
+  border-bottom: 1px solid rgba(255, 77, 141, 0.28);
+}
+
+.btn-primary {
+  background: linear-gradient(105deg, #facc15 0%, #ff4d8d 55%, #00e5ff 100%);
+  color: #060913;
+  font-weight: 800;
+  box-shadow: 0 8px 26px rgba(255, 77, 141, 0.3);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(105deg, #fde047 0%, #ff6da1 55%, #5ff3ff 100%);
+  box-shadow: 0 10px 32px rgba(0, 229, 255, 0.4);
+}
+
