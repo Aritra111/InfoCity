@@ -7,33 +7,55 @@ import {
   User,
   Hash,
   Building2,
-  Layers,
   Mail,
   ArrowRight,
   ArrowLeft,
   AlertTriangle,
   Car,
+  Award,
+  Download,
 } from 'lucide-react';
 import { ViceCabBackdrop } from '@/components/ViceCabBackdrop';
+import { BrandLogoBar } from '@/components/BrandLogoBar';
+import { downloadParticipationCertificate } from '@/utils/certificate';
+
+const GMAIL_REGEX = /^[a-z0-9](?:[a-z0-9._%+-]{0,62}[a-z0-9])?@gmail\.com$/i;
+
+function isValidGmail(value: string): boolean {
+  const trimmed = value.trim().toLowerCase();
+  if (!GMAIL_REGEX.test(trimmed)) return false;
+  const local = trimmed.split('@')[0] || '';
+  return !local.includes('..') && local.length >= 3;
+}
 
 export default function PlayerEntryPage() {
   const router = useRouter();
   const [name, setName] = useState('');
   const [rollNo, setRollNo] = useState('');
   const [college, setCollege] = useState('');
-  const [batch, setBatch] = useState('');
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [downloadingCert, setDownloadingCert] = useState(false);
   const [gameCompleted, setGameCompleted] = useState<{
     teamName: string;
     totalScore: number;
     rankTitle: string;
   } | null>(null);
 
+  const emailTrimmed = email.trim();
+  const emailTouched = emailTrimmed.length > 0;
+  const emailValid = isValidGmail(emailTrimmed);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+
+    if (!isValidGmail(email)) {
+      setError('Please enter a valid personal Gmail address (example: name@gmail.com).');
+      return;
+    }
+
     setLoading(true);
     try {
       const res = await fetch('/api/auth/player-entry', {
@@ -43,8 +65,7 @@ export default function PlayerEntryPage() {
           name: name.trim(),
           rollNo: rollNo.trim(),
           college: college.trim(),
-          batch: batch.trim(),
-          email: email.trim(),
+          email: email.trim().toLowerCase(),
         }),
       });
       const data = await res.json();
@@ -70,9 +91,11 @@ export default function PlayerEntryPage() {
 
   if (gameCompleted) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#070913] text-white px-6 relative overflow-hidden">
+      <div className="min-h-screen flex flex-col bg-[#070913] text-white relative overflow-x-hidden">
         <ViceCabBackdrop showCab={true} />
-        <div className="relative z-10 flex flex-col items-center text-center max-w-lg bg-[#0a0f20]/90 border border-pink-500/30 rounded-3xl p-10 backdrop-blur-xl shadow-2xl">
+        <BrandLogoBar />
+        <div className="flex-1 flex items-center justify-center px-4 sm:px-6 py-8">
+          <div className="relative z-10 flex flex-col items-center text-center max-w-lg w-full bg-[#0a0f20]/90 border border-pink-500/30 rounded-3xl p-6 sm:p-10 backdrop-blur-xl shadow-2xl">
           <div className="px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-mono font-bold uppercase tracking-widest mb-5">
             Shift Complete · Sunrise in InfoCity
           </div>
@@ -82,7 +105,7 @@ export default function PlayerEntryPage() {
           <p className="text-slate-300 text-sm mb-6">
             You have already completed all acts of <strong className="text-white">CTRL + ALT + ESCAPE</strong>.
           </p>
-          <div className="w-full grid grid-cols-2 gap-3 mb-7">
+          <div className="w-full grid grid-cols-2 gap-3 mb-6">
             <div className="p-4 rounded-2xl bg-[#11182e]/80 border border-slate-700/70">
               <div className="text-[11px] font-mono text-slate-400 uppercase">Official Score</div>
               <div className="text-3xl font-black text-amber-400 mt-1">
@@ -95,22 +118,43 @@ export default function PlayerEntryPage() {
               <div className="text-xl font-black text-cyan-300 mt-2">{gameCompleted.rankTitle}</div>
             </div>
           </div>
+
+          <button
+            type="button"
+            disabled={downloadingCert}
+            onClick={async () => {
+              setDownloadingCert(true);
+              try {
+                await downloadParticipationCertificate(gameCompleted.teamName);
+              } finally {
+                setDownloadingCert(false);
+              }
+            }}
+            className="w-full mb-5 vice-cta-btn py-3 rounded-xl text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+          >
+            {downloadingCert ? <Award size={16} /> : <Download size={16} />}
+            <span>{downloadingCert ? 'Generating Certificate...' : 'Download Certificate'}</span>
+          </button>
+
           <Link
             href="/"
             className="text-sm text-slate-400 hover:text-white transition-colors"
           >
             ← Back to Home
           </Link>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#070913] p-4 py-10 relative">
+    <div className="min-h-screen flex flex-col bg-[#070913] relative overflow-x-hidden">
       <ViceCabBackdrop showCab={true} />
+      <BrandLogoBar />
 
-      <div className="relative z-10 w-full max-w-md">
+      <div className="flex-1 flex items-center justify-center p-4 py-6 sm:py-10">
+        <div className="relative z-10 w-full max-w-md">
         <div className="text-center mb-6">
           <Link href="/" className="inline-block">
             <h1 className="text-3xl sm:text-4xl font-black vice-gradient-text uppercase">
@@ -133,7 +177,7 @@ export default function PlayerEntryPage() {
                   Player Check-In
                 </h2>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  Enter your details to begin The Night Shift
+                  Your Name here will appear on your Certificate
                 </p>
               </div>
             </div>
@@ -156,39 +200,20 @@ export default function PlayerEntryPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div>
-                  <label className="block text-[11px] font-bold mb-1.5 text-slate-400 uppercase tracking-wider">
-                    Roll No
-                  </label>
-                  <div className="relative">
-                    <Hash size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
-                    <input
-                      type="text"
-                      required
-                      value={rollNo}
-                      onChange={(e) => setRollNo(e.target.value)}
-                      placeholder="e.g. 22051234"
-                      className="w-full pl-10 pr-3 py-2.5 rounded-xl bg-[#070b18] border border-slate-700/80 text-white placeholder-slate-600 focus:ring-2 focus:ring-cyan-400 focus:border-transparent outline-none text-sm font-mono uppercase"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-bold mb-1.5 text-slate-400 uppercase tracking-wider">
-                    Batch
-                  </label>
-                  <div className="relative">
-                    <Layers size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
-                    <input
-                      type="text"
-                      required
-                      value={batch}
-                      onChange={(e) => setBatch(e.target.value)}
-                      placeholder="e.g. 2026 / CSE-A"
-                      className="w-full pl-10 pr-3 py-2.5 rounded-xl bg-[#070b18] border border-slate-700/80 text-white placeholder-slate-600 focus:ring-2 focus:ring-cyan-400 focus:border-transparent outline-none text-sm"
-                    />
-                  </div>
+              <div>
+                <label className="block text-[11px] font-bold mb-1.5 text-slate-400 uppercase tracking-wider">
+                  Roll No
+                </label>
+                <div className="relative">
+                  <Hash size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+                  <input
+                    type="text"
+                    required
+                    value={rollNo}
+                    onChange={(e) => setRollNo(e.target.value)}
+                    placeholder="e.g. 22051234"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#070b18] border border-slate-700/80 text-white placeholder-slate-600 focus:ring-2 focus:ring-cyan-400 focus:border-transparent outline-none text-sm font-mono uppercase"
+                  />
                 </div>
               </div>
 
@@ -211,7 +236,7 @@ export default function PlayerEntryPage() {
 
               <div>
                 <label className="block text-[11px] font-bold mb-1.5 text-slate-400 uppercase tracking-wider">
-                  Email Address
+                  Personal Email Address (Gmail)
                 </label>
                 <div className="relative">
                   <Mail size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
@@ -220,10 +245,23 @@ export default function PlayerEntryPage() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="student@college.edu"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#070b18] border border-slate-700/80 text-white placeholder-slate-600 focus:ring-2 focus:ring-cyan-400 focus:border-transparent outline-none text-sm"
+                    placeholder="yourname@gmail.com"
+                    className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#070b18] border text-white placeholder-slate-600 focus:ring-2 focus:border-transparent outline-none text-sm ${
+                      emailTouched && !emailValid
+                        ? 'border-red-500/80 focus:ring-red-500'
+                        : 'border-slate-700/80 focus:ring-cyan-400'
+                    }`}
                   />
                 </div>
+                <p
+                  className={`text-[11px] mt-1 ${
+                    emailTouched && !emailValid ? 'text-red-400' : 'text-slate-500'
+                  }`}
+                >
+                  {emailTouched && !emailValid
+                    ? 'Enter a valid personal Gmail address (e.g. yourname@gmail.com)'
+                    : 'Use your personal Gmail address (@gmail.com)'}
+                </p>
               </div>
 
               {error && (
@@ -235,7 +273,7 @@ export default function PlayerEntryPage() {
 
               <button
                 type="submit"
-                disabled={loading || !name.trim() || !rollNo.trim() || !college.trim() || !batch.trim() || !email.trim()}
+                disabled={loading || !name.trim() || !rollNo.trim() || !college.trim() || !emailValid}
                 className="w-full vice-cta-btn py-3.5 rounded-xl text-sm uppercase tracking-wider disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2"
               >
                 <span>{loading ? 'Starting Shift...' : 'Enter The Night Shift'}</span>
@@ -250,6 +288,7 @@ export default function PlayerEntryPage() {
               <span className="font-mono">OPTIX · INFOCITY</span>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </div>

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Trophy, Medal, ArrowLeft, Lock, Loader2 } from 'lucide-react';
 import { ViceCabBackdrop } from '@/components/ViceCabBackdrop';
+import { BrandLogoBar } from '@/components/BrandLogoBar';
 
 interface LeaderboardRow {
   rank: number;
@@ -44,15 +45,16 @@ export default function TeamLeaderboardPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#070913] text-white relative">
+    <div className="min-h-screen bg-[#070913] text-white relative overflow-x-hidden">
       <ViceCabBackdrop showCab={true} />
-      <div className="relative z-10 max-w-5xl mx-auto px-6 py-10">
-        <div className="flex items-center justify-between mb-8">
+      <BrandLogoBar />
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8">
           <div>
             <div className="text-[11px] font-mono text-cyan-300 uppercase tracking-[0.2em]">
               CTRL + ALT + ESCAPE
             </div>
-            <h1 className="text-3xl font-black vice-gradient-text mt-1">
+            <h1 className="text-2xl sm:text-3xl font-black vice-gradient-text mt-1">
               InfoCity Live Standings
             </h1>
           </div>
@@ -77,46 +79,48 @@ export default function TeamLeaderboardPage() {
             </p>
           </div>
         ) : (
-          <div className="bg-[#0a0f20]/90 border border-pink-500/25 rounded-3xl overflow-hidden backdrop-blur-xl shadow-2xl">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-[#11182e]/90 text-slate-300 text-xs uppercase font-mono">
-                <tr>
-                  <th className="px-5 py-4 text-center">Rank</th>
-                  <th className="px-5 py-4">Team</th>
-                  <th className="px-5 py-4">Rank Title</th>
-                  <th className="px-5 py-4 text-center">Clean Evidence</th>
-                  <th className="px-5 py-4 text-center">Trust</th>
-                  <th className="px-5 py-4 text-right">Score / 1000</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-800/80">
-                {rows.map((r) => (
-                  <tr key={r.id} className="hover:bg-slate-900/50 transition-colors">
-                    <td className="px-5 py-4 text-center">
-                      {r.rank === 1 ? (
-                        <Trophy size={18} className="text-amber-300 mx-auto" />
-                      ) : r.rank === 2 ? (
-                        <Medal size={18} className="text-slate-300 mx-auto" />
-                      ) : r.rank === 3 ? (
-                        <Medal size={18} className="text-orange-400 mx-auto" />
-                      ) : (
-                        <span className="font-mono font-bold text-slate-400">{r.rank}</span>
-                      )}
-                    </td>
-                    <td className="px-5 py-4">
-                      <div className="font-bold text-white">{r.name}</div>
-                      <div className="text-xs font-mono text-cyan-300">{r.teamCode}</div>
-                    </td>
-                    <td className="px-5 py-4 text-xs font-semibold text-pink-300">{r.rankTitle}</td>
-                    <td className="px-5 py-4 text-center font-mono">{r.cleanEvidenceCount}/7</td>
-                    <td className="px-5 py-4 text-center font-mono text-amber-300">{r.trust}</td>
-                    <td className="px-5 py-4 text-right font-black text-lg text-cyan-300">
-                      {r.totalScore}
-                    </td>
+          <div className="bg-[#0a0f20]/90 border border-pink-500/25 rounded-2xl sm:rounded-3xl overflow-hidden backdrop-blur-xl shadow-2xl">
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[540px] text-left text-xs sm:text-sm">
+                <thead className="bg-[#11182e]/90 text-slate-300 text-xs uppercase font-mono">
+                  <tr>
+                    <th className="px-5 py-4 text-center">Rank</th>
+                    <th className="px-5 py-4">Team</th>
+                    <th className="px-5 py-4">Rank Title</th>
+                    <th className="px-5 py-4 text-center">Clean Evidence</th>
+                    <th className="px-5 py-4 text-center">Trust</th>
+                    <th className="px-5 py-4 text-right">Score / 1000</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-slate-800/80">
+                  {rows.map((r) => (
+                    <tr key={r.id} className="hover:bg-slate-900/50 transition-colors">
+                      <td className="px-5 py-4 text-center">
+                        {r.rank === 1 ? (
+                          <Trophy size={18} className="text-amber-300 mx-auto" />
+                        ) : r.rank === 2 ? (
+                          <Medal size={18} className="text-slate-300 mx-auto" />
+                        ) : r.rank === 3 ? (
+                          <Medal size={18} className="text-orange-400 mx-auto" />
+                        ) : (
+                          <span className="font-mono font-bold text-slate-400">{r.rank}</span>
+                        )}
+                      </td>
+                      <td className="px-5 py-4">
+                        <div className="font-bold text-white">{r.name}</div>
+                        <div className="text-xs font-mono text-cyan-300">{r.teamCode}</div>
+                      </td>
+                      <td className="px-5 py-4 text-xs font-semibold text-pink-300">{r.rankTitle}</td>
+                      <td className="px-5 py-4 text-center font-mono">{r.cleanEvidenceCount}/7</td>
+                      <td className="px-5 py-4 text-center font-mono text-amber-300">{r.trust}</td>
+                      <td className="px-5 py-4 text-right font-black text-lg text-cyan-300">
+                        {r.totalScore}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         )}
       </div>

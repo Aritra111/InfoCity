@@ -552,7 +552,7 @@
       },
       {
         "speaker": "Unknown Caller",
-        "text": "Seven destinations. One night. ₹25,000."
+        "text": "Seven destinations. One night. ₹25,00,000."
       },
       {
         "speaker": "Player",
@@ -575,7 +575,7 @@
       "radioChatter": "Security Channel: Private patrol units sweeping Old Quarter Pier 4 sheds—motion sensors tripped ahead of schedule.",
       "title": "Mission 1: The Wrong Address",
       "skillId": "strength",
-      "recap": "Adrian Vale just stepped out of the silver sedan into your back seat with a locked briefcase and ₹25,000 on the line. First stop: a supposedly empty warehouse.",
+      "recap": "Adrian Vale just stepped out of the silver sedan into your back seat with a locked briefcase and ₹25,00,000 on the line. First stop: a supposedly empty warehouse.",
       "brief": "The first address is a warehouse that should be empty. Inside, steel shelves have been pulled down and two guards are sweeping beams for the same prize: a courier's lockbox.",
       "skillPayoffText": "High strength lets you pry open a shortcut through a jammed loading door.",
       "evidenceTitle": "Evidence 1",
@@ -859,14 +859,14 @@
         "text": "Someone will sit in it. Would you rather it was a man who regrets building it?"
       }
     ],
-    "imranWarningReturn": "Imran's quiet voice from the diner echoes back: the ₹25,000 payout account is registered in the driver's name—taking the wire makes you look like the thief.",
+    "imranWarningReturn": "Imran's quiet voice from the diner echoes back: the ₹25,00,000 payout account is registered in the driver's name—taking the wire makes you look like the thief.",
     "endings": {
       "A": {
         "id": "complete_assignment",
         "title": "Ending A: Complete the Assignment",
-        "summary": "You hand over the briefcase and take the ₹25,000.",
+        "summary": "You hand over the briefcase and take the ₹25,00,000.",
         "withWarning": "Remembering Imran's warning, you refuse the account transfer and insist on unmarked cash. A week later, Victor resigns for 'health reasons'. The city celebrates quietly. Then your phone chimes with a photograph of your own front door—and a message: 'Are you available tonight?' Project Lantern has a new owner.",
-        "withoutWarning": "You accept the ₹25,000 wire transfer into the account Adrian provides. A week later, Victor resigns quietly—and the payment trail leads straight back to your name. The final shot shows red-and-blue police lights strobing outside Sameer's garage."
+        "withoutWarning": "You accept the ₹25,00,000 wire transfer into the account Adrian provides. A week later, Victor resigns quietly—and the payment trail leads straight back to your name. The final shot shows red-and-blue police lights strobing outside Sameer's garage."
       },
       "B": {
         "id": "reveal_truth",
@@ -890,8 +890,8 @@
       "C": {
         "id": "walk_away",
         "title": "Ending C: Walk Away",
-        "summary": "You leave both the briefcase and the ₹25,000 on the desk, take your keys, and drive out into the pale dawn.",
-        "text": "You are safe, for now. Back at the garage, Sameer looks at your exhausted eyes and asks how the night went. 'Long,' you tell him. Days later, a young driver pulls up at the garage in a freshly painted taxi, asking about a well-dressed man who offered ₹25,000.",
+        "summary": "You leave both the briefcase and the ₹25,00,000 on the desk, take your keys, and drive out into the pale dawn.",
+        "text": "You are safe, for now. Back at the garage, Sameer looks at your exhausted eyes and asks how the night went. 'Long,' you tell him. Days later, a young driver pulls up at the garage in a freshly painted taxi, asking about a well-dressed man who offered ₹25,00,000.",
         "closingTag": "THE NIGHT IS OVER. YOUR STORY IS NOT."
       }
     }

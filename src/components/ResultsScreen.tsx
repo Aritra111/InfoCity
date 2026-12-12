@@ -1,21 +1,26 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import storyData from '../../data/story.json';
 import { soundEngine } from '../audio/soundEngine';
 import { computeScoreSummary, SCORING } from '../engine/scoring';
 import { GameState, SkillId } from '../types';
+import { downloadParticipationCertificate } from '../utils/certificate';
 import { CharacterId, CharacterPortrait } from './CharacterPortrait';
 
 interface Props {
   state: GameState;
+  accountName?: string;
   onEndGame: () => void;
 }
 
 export const ResultsScreen: React.FC<Props> = ({
   state,
+  accountName,
   onEndGame,
 }) => {
+  const [downloadingCert, setDownloadingCert] = useState(false);
+  const certificateName = (accountName || state.player.name || 'Participant').trim();
   const summary = computeScoreSummary(state);
   const driverCharId = (`driver_${Math.min(2, Math.max(0, state.player.avatarIndex))}`) as CharacterId;
   const scorePct = Math.round((summary.finalScore / SCORING.maxTotalScore) * 100);
@@ -31,8 +36,8 @@ export const ResultsScreen: React.FC<Props> = ({
       ? 'Paid in Cash · New Owner of Lantern'
       : 'Wire Transfer Trap · Police Lights at Garage';
     endingBody = `${storyData.act3.endings.A.summary} ${state.flags.listenedToImran
-        ? storyData.act3.endings.A.withWarning
-        : storyData.act3.endings.A.withoutWarning
+      ? storyData.act3.endings.A.withWarning
+      : storyData.act3.endings.A.withoutWarning
       }`;
   } else if (state.selectedEnding === 'B') {
     endingTitle = storyData.act3.endings.B.title;
@@ -190,6 +195,22 @@ export const ResultsScreen: React.FC<Props> = ({
       </div>
 
       <div className="results-actions">
+        <button
+          type="button"
+          className="btn btn-cyan btn-lg"
+          disabled={downloadingCert}
+          onClick={async () => {
+            soundEngine.playClick();
+            setDownloadingCert(true);
+            try {
+              await downloadParticipationCertificate(certificateName);
+            } finally {
+              setDownloadingCert(false);
+            }
+          }}
+        >
+          {downloadingCert ? 'Generating Certificate...' : 'Download Certificate'}
+        </button>
         <button
           type="button"
           className="btn btn-primary btn-lg"

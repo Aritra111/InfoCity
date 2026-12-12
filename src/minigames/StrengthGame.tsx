@@ -13,8 +13,8 @@ interface Props {
 export const StrengthGame: React.FC<Props> = ({ mode, skillLevel, onComplete }) => {
   const isMission = mode === 'mission';
   const [shortcutTaken, setShortcutTaken] = useState(false);
-  const targetReps = isMission ? (shortcutTaken ? 3 : 5) : 5;
-  const durationSec = isMission ? 24 : 22;
+  const targetReps = isMission ? (shortcutTaken ? 5 : 8) : 8;
+  const durationSec = isMission ? 32 : 30;
 
   const [started, setStarted] = useState(false);
   const [finished, setFinished] = useState(false);
@@ -174,7 +174,7 @@ export const StrengthGame: React.FC<Props> = ({ mode, skillLevel, onComplete }) 
             <div className="perk-row">
               <div>
                 <strong>Strength Lv {skillLevel} Unlocked:</strong> Pry the jammed loading door open to
-                bypass two heavy stacks (3 crates instead of 5).
+                bypass heavy stacks (5 crates instead of 8).
               </div>
               <button
                 type="button"
@@ -184,68 +184,68 @@ export const StrengthGame: React.FC<Props> = ({ mode, skillLevel, onComplete }) 
                   setShortcutTaken((v) => !v);
                 }}
               >
-                {shortcutTaken ? 'Shortcut Active (3 Crates)' : 'Use Loading Door Shortcut'}
+                {shortcutTaken ? 'Shortcut Active (5 Crates)' : 'Use Loading Door Shortcut'}
               </button>
             </div>
           ) : (
             <div className="perk-locked">
-              Strength Lv 1: Jammed loading door won&apos;t budge—clear all 5 heavy crates manually.
+              Strength Lv 1: Jammed loading door won&apos;t budge—clear all 8 heavy crates manually.
             </div>
           )}
         </div>
       )}
 
-        <div className="strength-arena relative">
-          <div className="crate-progress">
-            {Array.from({ length: targetReps }).map((_, i) => (
-              <div key={i} className={`crate-slot ${i < repsDone ? 'done' : ''}`}>
-                {i < repsDone ? '✓' : i + 1}
-              </div>
-            ))}
-          </div>
-
-          <div className="gauge-track" aria-label="Strength timing bar">
-            <div
-              className="gauge-amber"
-              style={{
-                left: `${Math.max(0, sweetMin - amberPad)}%`,
-                width: `${Math.min(100, sweetWidth + amberPad * 2)}%`,
-              }}
-            />
-            <div
-              className="gauge-sweet"
-              style={{ left: `${sweetMin}%`, width: `${sweetWidth}%` }}
-            />
-            <div className="gauge-needle" style={{ left: `${needle}%` }} />
-          </div>
-
-          <div className="feedback-line">
-            {feedback} · Clean hits: {perfectHits} · Bar speed:{' '}
-            {(1 + 2 * Math.min(1, repsDone / Math.max(1, targetReps - 1))).toFixed(1)}x
-          </div>
-
-          {!started ? (
-            <button
-              type="button"
-              className="btn btn-primary btn-touch-action"
-              onClick={() => {
-                soundEngine.playClick();
-                setStarted(true);
-              }}
-            >
-              Start {isMission ? 'Warehouse Haul' : 'Gym Trial'}
-            </button>
-          ) : (
-            <button
-              type="button"
-              className="btn btn-primary btn-touch-action"
-              onClick={handleHeft}
-              disabled={finished}
-            >
-              HEFT! (Space / Tap)
-            </button>
-          )}
+      <div className="strength-arena relative">
+        <div className="crate-progress">
+          {Array.from({ length: targetReps }).map((_, i) => (
+            <div key={i} className={`crate-slot ${i < repsDone ? 'done' : ''}`}>
+              {i < repsDone ? '✓' : i + 1}
+            </div>
+          ))}
         </div>
+
+        <div className="gauge-track" aria-label="Strength timing bar">
+          <div
+            className="gauge-amber"
+            style={{
+              left: `${Math.max(0, sweetMin - amberPad)}%`,
+              width: `${Math.min(100, sweetWidth + amberPad * 2)}%`,
+            }}
+          />
+          <div
+            className="gauge-sweet"
+            style={{ left: `${sweetMin}%`, width: `${sweetWidth}%` }}
+          />
+          <div className="gauge-needle" style={{ left: `${needle}%` }} />
+        </div>
+
+        <div className="feedback-line">
+          {feedback} · Clean hits: {perfectHits} · Bar speed:{' '}
+          {(1 + 2 * Math.min(1, repsDone / Math.max(1, targetReps - 1))).toFixed(1)}x
+        </div>
+
+        {!started ? (
+          <button
+            type="button"
+            className="btn btn-primary btn-touch-action"
+            onClick={() => {
+              soundEngine.playClick();
+              setStarted(true);
+            }}
+          >
+            Start {isMission ? 'Warehouse Haul' : 'Gym Trial'}
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="btn btn-primary btn-touch-action"
+            onClick={handleHeft}
+            disabled={finished}
+          >
+            HEFT! (Space / Tap)
+          </button>
+        )}
+      </div>
     </div>
   );
 };

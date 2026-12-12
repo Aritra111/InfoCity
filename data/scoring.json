@@ -130,7 +130,7 @@
   "economy": {
     "garageRentDue": 3500,
     "imranMealCost": 250,
-    "adrianNightOffer": 25000,
+    "adrianNightOffer": 2500000,
     "victorOfferAmount": 500000
   }
 }

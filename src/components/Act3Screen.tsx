@@ -211,7 +211,7 @@ export const Act3Screen: React.FC<Props> = ({ state, onChooseEnding }) => {
             >
               <div className="choice-row-top">
                 <strong>Ending A: Complete the Assignment</strong>
-                <span className="fare-tag">₹25,000</span>
+                <span className="fare-tag">₹25,00,000</span>
               </div>
               <span className="choice-hint">
                 Hand over the briefcase to Adrian and take the payout.
@@ -252,7 +252,7 @@ export const Act3Screen: React.FC<Props> = ({ state, onChooseEnding }) => {
                 <span className="fare-tag">Sunrise</span>
               </div>
               <span className="choice-hint">
-                Leave the briefcase and the ₹25,000 behind and drive into the morning sun.
+                Leave the briefcase and the ₹25,00,000 behind and drive into the morning sun.
               </span>
             </button>
           </div>

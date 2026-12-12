@@ -54,15 +54,15 @@ function getRulesGuide(
           'Strike inside the short cyan/green zone for clean, fast lifts.',
           'Avoid red outer misses so you don’t lose grip or alert guards.',
           isMission
-            ? 'Clear all required crates before the 24s timer expires.'
-            : 'Complete all 5 hauls before the 22s clock runs out.',
+            ? 'Clear all required crates before the 32s timer expires.'
+            : 'Complete all 8 hauls before the 30s clock runs out.',
         ],
         controls: 'Click / Tap HEFT button or press Space / Enter.',
         target: isMission ? 'Rating 60+ = Clean Evidence 1.' : '50+ = Lv 2 · 80+ = Lv 3.',
         perkNote: isMission
           ? skillLevel >= 2
-            ? `Lv ${skillLevel}: Jammed loading door shortcut unlocked (3 crates instead of 5).`
-            : 'Lv 1: Shortcut locked—haul all 5 crates manually.'
+            ? `Lv ${skillLevel}: Jammed loading door shortcut unlocked (5 crates instead of 8).`
+            : 'Lv 1: Shortcut locked—haul all 8 crates manually.'
           : 'Higher rating widens your warehouse options in Mission 1.',
       };
     case 'driving':

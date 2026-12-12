@@ -245,7 +245,7 @@ export function createInitialGameState(): GameState {
     phase: 'prologue',
     player: {
       name: '',
-      plate: '',
+      plate: 'NV-04-729',
       backgroundId: 'outsider',
       avatarIndex: 0,
     },

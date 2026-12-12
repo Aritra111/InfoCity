@@ -21,15 +21,17 @@ import {
   Play,
 } from 'lucide-react';
 import { ViceCabBackdrop } from '@/components/ViceCabBackdrop';
+import { BrandLogoBar } from '@/components/BrandLogoBar';
 
 export default function LandingPage() {
   return (
     <div className="min-h-screen flex flex-col bg-[#070913] text-white overflow-x-hidden relative">
       <ViceCabBackdrop showCab={true} />
+      <BrandLogoBar />
 
       <main className="flex-1 flex flex-col w-full relative z-10">
         {/* ===== HERO + START ENTRY ===== */}
-        <section className="relative min-h-screen flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-14 px-6 py-16 max-w-7xl mx-auto w-full">
+        <section className="relative min-h-[calc(100vh-76px)] flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-14 px-4 sm:px-6 py-8 sm:py-12 max-w-7xl mx-auto w-full">
           {/* Left: Title + Story Hook + Quick Stats */}
           <div className="flex-1 text-center lg:text-left">
             <motion.div
@@ -145,7 +147,7 @@ export default function LandingPage() {
                 <div className="space-y-2.5 text-xs text-slate-300 bg-[#070b18]/90 border border-slate-800 rounded-2xl p-4">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 size={14} className="text-cyan-300 shrink-0" />
-                    <span>Enter your Name, Roll No, College, Batch &amp; Email</span>
+                    <span>Enter your Name, Roll No, College Name &amp; Personal Gmail</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 size={14} className="text-pink-400 shrink-0" />

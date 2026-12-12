@@ -4,39 +4,48 @@ import { createTeamSession, hashPassword } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
 
+const GMAIL_REGEX = /^[a-z0-9](?:[a-z0-9._%+-]{0,62}[a-z0-9])?@gmail\.com$/i;
+
+function isValidGmail(email: string): boolean {
+  if (!GMAIL_REGEX.test(email)) return false;
+  const local = email.split('@')[0] || '';
+  if (local.includes('..') || local.length < 3) return false;
+  return true;
+}
+
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const name = String(body.name || '').trim();
     const rollNo = String(body.rollNo || '').trim().toUpperCase();
     const college = String(body.college || '').trim();
-    const batch = String(body.batch || '').trim();
     const email = String(body.email || '').trim().toLowerCase();
 
-    if (!name || !rollNo || !college || !batch || !email) {
+    if (!name || !rollNo || !college || !email) {
       return NextResponse.json(
-        { error: 'Please fill in Name, Roll No, College Name, Batch, and Email.' },
+        { error: 'Please fill in Name, Roll No, College Name, and Personal Email (Gmail).' },
         { status: 400 }
       );
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 });
+    if (!isValidGmail(email)) {
+      return NextResponse.json(
+        { error: 'Please enter a valid personal Gmail address (e.g. yourname@gmail.com).' },
+        { status: 400 }
+      );
     }
 
     const control = await prisma.gameControl.findFirst();
 
-    // Check if this Roll No already exists
     let team = await prisma.team.findUnique({
       where: { teamCode: rollNo },
     });
 
     if (team) {
-      // Prevent another student from hijacking an existing Roll No with a different email
       if (team.email && team.email.toLowerCase() !== email) {
         return NextResponse.json(
           {
-            error: `Roll No ${rollNo} is already registered with another email. Check your Roll No or Email.`,
+            error: `Roll No ${rollNo} is already registered with another Gmail address.`,
           },
           { status: 409 }
         );
@@ -55,7 +64,6 @@ export async function POST(request: NextRequest) {
         );
       }
 
-      // Resume existing active player session
       team = await prisma.team.update({
         where: { id: team.id },
         data: {
@@ -63,13 +71,11 @@ export async function POST(request: NextRequest) {
           leaderName: name,
           rollNo,
           institution: college,
-          batch,
           email,
           status: team.status === 'registered' ? 'active' : team.status,
         },
       });
     } else {
-      // Also check if email already registered under another Roll No
       const byEmail = await prisma.team.findFirst({ where: { email } });
       if (byEmail) {
         if (byEmail.status === 'completed' && !control?.allowReplay) {
@@ -95,7 +101,7 @@ export async function POST(request: NextRequest) {
             name,
             leaderName: name,
             institution: college,
-            batch,
+            batch: null,
             email,
             pin: hashedPin,
             rawPin: autoPin,
@@ -111,7 +117,7 @@ export async function POST(request: NextRequest) {
       data: {
         teamId: team.id,
         action: 'PLAYER_ENTRY',
-        details: `${team.name} (${team.rollNo || team.teamCode}, ${team.institution}, ${team.batch}) entered game`,
+        details: `${team.name} (${team.rollNo || team.teamCode}, ${team.institution}, ${team.email}) entered game`,
       },
     });
 
@@ -128,4 +134,3 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Unable to start shift. Please try again.' }, { status: 500 });
   }
 }
-

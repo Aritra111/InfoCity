@@ -15,6 +15,7 @@ import { ResultsScreen } from '@/components/ResultsScreen';
 import { TheCallScreen } from '@/components/TheCallScreen';
 import { TopHud } from '@/components/TopHud';
 import { ViceCabBackdrop } from '@/components/ViceCabBackdrop';
+import { BrandLogoBar } from '@/components/BrandLogoBar';
 import {
   applyTrustDelta,
   buildMissionRecord,
@@ -32,7 +33,8 @@ import {
   SkillId,
 } from '@/types';
 import { SKILL_ENVIRONMENTS } from '@/utils/environments';
-import { AlertTriangle, Bell, CheckCircle2, Lock, PauseCircle, X } from 'lucide-react';
+import { downloadParticipationCertificate } from '@/utils/certificate';
+import { AlertTriangle, Bell, CheckCircle2, Download, Lock, PauseCircle, X } from 'lucide-react';
 
 interface AnnouncementItem {
   id: string;
@@ -59,6 +61,7 @@ export default function GamePlayPage() {
   } | null>(null);
   const [state, setState] = useState<GameState>(() => createInitialGameState());
   const [thankYouVisible, setThankYouVisible] = useState(false);
+  const [downloadingCert, setDownloadingCert] = useState(false);
   const [muted, setMuted] = useState<boolean>(() => soundEngine.isMuted());
   const [dossierTab, setDossierTab] = useState<DossierTab | null>(null);
   const [scoringConfig, setScoringConfig] = useState<ScoringRulesOverride | null>(null);
@@ -208,7 +211,7 @@ export default function GamePlayPage() {
         body: JSON.stringify({ state }),
       });
       await fetch('/api/auth/team-logout', { method: 'POST' });
-    } catch {}
+    } catch { }
     setThankYouVisible(true);
   };
 
@@ -416,13 +419,16 @@ export default function GamePlayPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#070913] text-white">
+      <div className="min-h-screen flex flex-col bg-[#070913] text-white relative overflow-x-hidden">
         <ViceCabBackdrop showCab={true} />
-        <div className="relative z-10 text-center space-y-3 bg-[#0a0f20]/85 border border-pink-500/30 px-8 py-6 rounded-2xl backdrop-blur-xl">
-          <div className="text-xs font-mono text-cyan-300 uppercase tracking-widest">
-            Initializing Cab #729
+        <BrandLogoBar />
+        <div className="flex-1 flex items-center justify-center p-4">
+          <div className="relative z-10 text-center space-y-3 bg-[#0a0f20]/85 border border-pink-500/30 px-6 sm:px-8 py-6 rounded-2xl backdrop-blur-xl">
+            <div className="text-xs font-mono text-cyan-300 uppercase tracking-widest">
+              Initializing Cab #729
+            </div>
+            <div className="text-xl font-black vice-gradient-text">CTRL + ALT + ESCAPE</div>
           </div>
-          <div className="text-xl font-black vice-gradient-text">CTRL + ALT + ESCAPE</div>
         </div>
       </div>
     );
@@ -436,42 +442,63 @@ export default function GamePlayPage() {
     const mins = Math.floor(totalSec / 60);
     const secs = totalSec % 60;
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#070913] text-white px-6 relative">
+      <div className="min-h-screen flex flex-col bg-[#070913] text-white relative overflow-x-hidden">
         <ViceCabBackdrop showCab={true} />
-        <div className="relative z-10 max-w-lg w-full bg-[#0a0f20]/92 border border-pink-500/35 rounded-3xl p-10 text-center space-y-5 backdrop-blur-xl shadow-2xl">
-          <CheckCircle2 size={48} className="text-cyan-300 mx-auto" />
-          <div className="text-xs font-mono uppercase tracking-[0.22em] text-amber-300">
-            Shift Logged &amp; Session Closed
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-black vice-gradient-text">
-            Thank You for Playing!
-          </h1>
-          <p className="text-sm text-slate-300">
-            Thank you, <strong className="text-white">{teamInfo?.name || state.player.name || 'Driver'}</strong>. Your final score and shift time have been recorded for the Game Master.
-          </p>
-          <div className="grid grid-cols-3 gap-3 text-center">
-            <div className="p-3 rounded-2xl bg-[#11182e]/85 border border-slate-700/70">
-              <div className="text-[10px] font-mono text-slate-400 uppercase">Score</div>
-              <div className="text-xl font-black text-amber-300 mt-0.5">{summary.finalScore}/1000</div>
+        <BrandLogoBar />
+        <div className="flex-1 flex items-center justify-center px-4 sm:px-6 py-8">
+          <div className="relative z-10 max-w-lg w-full bg-[#0a0f20]/92 border border-pink-500/35 rounded-3xl p-6 sm:p-10 text-center space-y-5 backdrop-blur-xl shadow-2xl">
+            <CheckCircle2 size={48} className="text-cyan-300 mx-auto" />
+            <div className="text-xs font-mono uppercase tracking-[0.22em] text-amber-300">
+              Shift Logged &amp; Session Closed
             </div>
-            <div className="p-3 rounded-2xl bg-[#11182e]/85 border border-slate-700/70">
-              <div className="text-[10px] font-mono text-slate-400 uppercase">Rank</div>
-              <div className="text-sm font-bold text-pink-300 mt-1.5">{summary.title}</div>
-            </div>
-            <div className="p-3 rounded-2xl bg-[#11182e]/85 border border-slate-700/70">
-              <div className="text-[10px] font-mono text-slate-400 uppercase">Shift Time</div>
-              <div className="text-xl font-black text-cyan-300 mt-0.5">
-                {String(mins).padStart(2, '0')}:{String(secs).padStart(2, '0')}
+            <h1 className="text-3xl sm:text-4xl font-black vice-gradient-text">
+              Thank You for Playing!
+            </h1>
+            <p className="text-sm text-slate-300">
+              Thank you, <strong className="text-white">{teamInfo?.name || state.player.name || 'Driver'}</strong>. Your final score and shift time have been recorded for the Game Master.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 text-center">
+              <div className="p-3 rounded-2xl bg-[#11182e]/85 border border-slate-700/70">
+                <div className="text-[10px] font-mono text-slate-400 uppercase">Score</div>
+                <div className="text-xl font-black text-amber-300 mt-0.5">{summary.finalScore}/1000</div>
+              </div>
+              <div className="p-3 rounded-2xl bg-[#11182e]/85 border border-slate-700/70">
+                <div className="text-[10px] font-mono text-slate-400 uppercase">Rank</div>
+                <div className="text-sm font-bold text-pink-300 mt-1.5">{summary.title}</div>
+              </div>
+              <div className="p-3 rounded-2xl bg-[#11182e]/85 border border-slate-700/70">
+                <div className="text-[10px] font-mono text-slate-400 uppercase">Shift Time</div>
+                <div className="text-xl font-black text-cyan-300 mt-0.5">
+                  {String(mins).padStart(2, '0')}:{String(secs).padStart(2, '0')}
+                </div>
               </div>
             </div>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <button
+                type="button"
+                disabled={downloadingCert}
+                onClick={async () => {
+                  setDownloadingCert(true);
+                  try {
+                    await downloadParticipationCertificate(teamInfo?.name || state.player.name || 'Participant');
+                  } finally {
+                    setDownloadingCert(false);
+                  }
+                }}
+                className="w-full py-3.5 rounded-xl text-sm font-bold uppercase tracking-wider bg-cyan-500/20 border border-cyan-400/60 text-cyan-200 hover:bg-cyan-500/30 transition-colors cursor-pointer flex items-center justify-center gap-2"
+              >
+                <Download size={16} />
+                <span>{downloadingCert ? 'Generating...' : 'Download Certificate'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => router.push('/')}
+                className="w-full vice-cta-btn py-3.5 rounded-xl text-sm uppercase tracking-wider cursor-pointer"
+              >
+                Back to Login →
+              </button>
+            </div>
           </div>
-          <button
-            type="button"
-            onClick={() => router.push('/')}
-            className="w-full vice-cta-btn py-3.5 rounded-xl text-sm uppercase tracking-wider cursor-pointer"
-          >
-            Back to Login →
-          </button>
         </div>
       </div>
     );
@@ -710,7 +737,11 @@ export default function GamePlayPage() {
         )}
 
         {state.phase === 'results' && (
-          <ResultsScreen state={state} onEndGame={handleEndGame} />
+          <ResultsScreen
+            state={state}
+            accountName={teamInfo?.name}
+            onEndGame={handleEndGame}
+          />
         )}
 
         {syncing && (

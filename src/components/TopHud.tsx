@@ -79,22 +79,38 @@ export const TopHud: React.FC<Props> = ({
 
   return (
     <header className="top-hud">
-      <div className="hud-left">
-        <button type="button" className="brand-btn" onClick={onGoTitle} title="Shift Overview">
-          <span className="brand-optix">OPTIX</span>
-          <span className="brand-title">CTRL + ALT + ESCAPE</span>
-        </button>
-        {teamCode && (
-          <span className="hud-stat" title={teamName || teamCode}>
-            {teamCode}
-          </span>
-        )}
-        <span className="hud-clock">{clockLabel}</span>
-        {state.shiftStartedAt && (
-          <span className="hud-stat hud-evidence" title="Shift Elapsed Timer">
-            ⏱ {formatDuration(elapsedSec)}
-          </span>
-        )}
+      <div className="hud-top-row">
+        <div className="hud-logo-college-wrap">
+          <img
+            src="/images/college-logo.png"
+            alt="KIIT School of Management"
+            className="hud-logo-college"
+          />
+        </div>
+        <div className="hud-left">
+          <button type="button" className="brand-btn" onClick={onGoTitle} title="Shift Overview">
+            <span className="brand-optix">OPTIX</span>
+            <span className="brand-title">CTRL + ALT + ESCAPE</span>
+          </button>
+          {teamCode && (
+            <span className="hud-stat" title={teamName || teamCode}>
+              {teamCode}
+            </span>
+          )}
+          <span className="hud-clock">{clockLabel}</span>
+          {state.shiftStartedAt && (
+            <span className="hud-stat hud-evidence" title="Shift Elapsed Timer">
+              ⏱ {formatDuration(elapsedSec)}
+            </span>
+          )}
+        </div>
+        <div className="hud-logo-club-wrap">
+          <img
+            src="/images/club-logo.jpg"
+            alt="OPTIX Ahead of Time"
+            className="hud-logo-club"
+          />
+        </div>
       </div>
 
       <div className="hud-right">

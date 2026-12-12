@@ -65,9 +65,8 @@ export const EvidenceBoard: React.FC<Props> = ({ state }) => {
       unlocked: true,
       tone: 'amber',
       detail: lanternKnown
-        ? `Project Lantern links all 7 locations tonight.${
-            state.flags.creatorRecovered ? ' Hidden creator tag confirmed: A. Vale.' : ''
-          }`
+        ? `Project Lantern links all 7 locations tonight.${state.flags.creatorRecovered ? ' Hidden creator tag confirmed: A. Vale.' : ''
+        }`
         : 'Six months ago Driver #729 vanished mid-shift. Someone in a silver sedan is evaluating you across 7 districts.',
     },
     {
@@ -80,15 +79,13 @@ export const EvidenceBoard: React.FC<Props> = ({ state }) => {
       charId: adrianKnown ? 'adrian' : undefined,
       tone: adrianKnown ? 'cyan' : 'muted',
       detail: adrianKnown
-        ? `Hired you for ₹25,000. ${
-            state.flags.pressedAdrianM4 || state.flags.creatorRecovered
-              ? 'Admitted designing Lantern’s filing system.'
-              : 'Motives remain guarded.'
-          }${
-            state.flags.zaraFullStory
-              ? ' Zara revealed he is negotiating with Hale’s board!'
-              : ''
-          }`
+        ? `Hired you for ₹25,00,000. ${state.flags.pressedAdrianM4 || state.flags.creatorRecovered
+          ? 'Admitted designing Lantern’s filing system.'
+          : 'Motives remain guarded.'
+        }${state.flags.zaraFullStory
+          ? ' Zara revealed he is negotiating with Hale’s board!'
+          : ''
+        }`
         : 'Spotted outside the gym, prepaying Elena, and messaging your pager at midnight.',
     },
     {
@@ -101,15 +98,13 @@ export const EvidenceBoard: React.FC<Props> = ({ state }) => {
       charId: victorUnlocked ? 'victor' : undefined,
       tone: 'crimson',
       detail: victorUnlocked
-        ? `Knew your name before being introduced on Day 6.${
-            m6 ? ' Tape confirms he issues coercion orders.' : ''
-          }${
-            m7
-              ? state.flags.victorRecorded
-                ? ' Offered ₹5,00,000 bribe at the diner (RECORDED).'
-                : ' Offered ₹5,00,000 bribe at the diner (not recorded).'
-              : ''
-          }`
+        ? `Knew your name before being introduced on Day 6.${m6 ? ' Tape confirms he issues coercion orders.' : ''
+        }${m7
+          ? state.flags.victorRecorded
+            ? ' Offered ₹5,00,000 bribe at the diner (RECORDED).'
+            : ' Offered ₹5,00,000 bribe at the diner (not recorded).'
+          : ''
+        }`
         : 'Unlocks as surveillance reveals who steers Hale Meridian.',
     },
     {
@@ -119,8 +114,8 @@ export const EvidenceBoard: React.FC<Props> = ({ state }) => {
         ? state.allies.maya
           ? 'Ally · Wallet Returned'
           : state.flags.day3KeptCash
-          ? 'Wary · Wallet Cash Kept'
-          : 'Investigative Reporter'
+            ? 'Wary · Wallet Cash Kept'
+            : 'Investigative Reporter'
         : 'Unlocks Day 3',
       x: 82,
       y: 74,
@@ -128,17 +123,15 @@ export const EvidenceBoard: React.FC<Props> = ({ state }) => {
       charId: mayaUnlocked ? 'maya' : undefined,
       tone: state.allies.maya ? 'cyan' : 'amber',
       detail: mayaUnlocked
-        ? `Investigating Hale Meridian coercion.${
-            state.allies.maya
-              ? ' Remembers you returned the lost wallet intact.'
-              : state.flags.day3KeptCash
-              ? ' Suspects you pocketed the cab wallet cash.'
-              : ''
-          }${
-            state.flags.m3HandwritingSpotted
-              ? ' You spotted Adrian’s handwriting on her oldest file!'
-              : ''
-          }`
+        ? `Investigating Hale Meridian coercion.${state.allies.maya
+          ? ' Remembers you returned the lost wallet intact.'
+          : state.flags.day3KeptCash
+            ? ' Suspects you pocketed the cab wallet cash.'
+            : ''
+        }${state.flags.m3HandwritingSpotted
+          ? ' You spotted Adrian’s handwriting on her oldest file!'
+          : ''
+        }`
         : 'Unlocks Day 3 at the detective agency.',
     },
     {
@@ -148,8 +141,8 @@ export const EvidenceBoard: React.FC<Props> = ({ state }) => {
         ? state.allies.kabirTrace
           ? 'Meter Tracker Traced'
           : state.flags.day4TrackerRemoved
-          ? 'Tracker Removed Early'
-          : 'Basement Tech Analyst'
+            ? 'Tracker Removed Early'
+            : 'Basement Tech Analyst'
         : 'Unlocks Day 4',
       x: 18,
       y: 74,
@@ -157,13 +150,12 @@ export const EvidenceBoard: React.FC<Props> = ({ state }) => {
       charId: kabirUnlocked ? 'kabir' : undefined,
       tone: state.allies.kabirTrace ? 'cyan' : 'amber',
       detail: kabirUnlocked
-        ? `Cracked your glitching fare meter cipher.${
-            state.allies.kabirTrace
-              ? ' Left the tracker in—Kabir traced packets toward Lantern.'
-              : state.flags.day4TrackerRemoved
-              ? ' You ripped the tracker out early, forcing him to decode blind.'
-              : ''
-          }${m4 ? ` Decoded deleted account packet & Imran’s voice note.` : ''}`
+        ? `Cracked your glitching fare meter cipher.${state.allies.kabirTrace
+          ? ' Left the tracker in—Kabir traced packets toward Lantern.'
+          : state.flags.day4TrackerRemoved
+            ? ' You ripped the tracker out early, forcing him to decode blind.'
+            : ''
+        }${m4 ? ` Decoded deleted account packet & Imran’s voice note.` : ''}`
         : 'Unlocks Day 4 in the basement tech lab.',
     },
     {
@@ -180,11 +172,10 @@ export const EvidenceBoard: React.FC<Props> = ({ state }) => {
       charId: imranUnlocked ? 'imran' : undefined,
       tone: state.flags.listenedToImran ? 'cyan' : 'crimson',
       detail: imranUnlocked
-        ? `Drove Cab #729 six months ago.${
-            state.flags.listenedToImran
-              ? ' Warned you: the ₹25,000 payout account is registered in the driver’s name—insist on cash!'
-              : ' You rushed out for another fare before hearing his warning.'
-          }`
+        ? `Drove Cab #729 six months ago.${state.flags.listenedToImran
+          ? ' Warned you: the ₹25,00,000 payout account is registered in the driver’s name—insist on cash!'
+          : ' You rushed out for another fare before hearing his warning.'
+        }`
         : 'Unlocks Day 7 at Meera’s Diner.',
     },
     {
@@ -194,8 +185,8 @@ export const EvidenceBoard: React.FC<Props> = ({ state }) => {
         ? state.allies.zara
           ? 'Ally · Secret Protected'
           : state.flags.day6RepeatedSecret
-          ? 'Guarded · Secret Repeated'
-          : 'Nightclub Owner'
+            ? 'Guarded · Secret Repeated'
+            : 'Nightclub Owner'
         : 'Unlocks Day 6',
       x: 50,
       y: 84,
@@ -203,17 +194,15 @@ export const EvidenceBoard: React.FC<Props> = ({ state }) => {
       charId: zaraUnlocked ? 'zara' : undefined,
       tone: state.allies.zara ? 'cyan' : 'amber',
       detail: zaraUnlocked
-        ? `Holds Victor Hale’s instruction recording.${
-            state.allies.zara
-              ? ' Trusts you because you protected her guest’s secret.'
-              : state.flags.day6RepeatedSecret
-              ? ' Cold because you repeated her guest’s secret.'
-              : ''
-          }${
-            state.flags.zaraFullStory
-              ? ' Revealed Adrian has been negotiating with Hale’s board!'
-              : ''
-          }`
+        ? `Holds Victor Hale’s instruction recording.${state.allies.zara
+          ? ' Trusts you because you protected her guest’s secret.'
+          : state.flags.day6RepeatedSecret
+            ? ' Cold because you repeated her guest’s secret.'
+            : ''
+        }${state.flags.zaraFullStory
+          ? ' Revealed Adrian has been negotiating with Hale’s board!'
+          : ''
+        }`
         : 'Unlocks Day 6 at the Neon District club.',
     },
   ];
@@ -282,8 +271,8 @@ export const EvidenceBoard: React.FC<Props> = ({ state }) => {
               edge.tone === 'crimson'
                 ? '#f43f5e'
                 : edge.tone === 'cyan'
-                ? '#22d3ee'
-                : '#facc15';
+                  ? '#22d3ee'
+                  : '#facc15';
             return (
               <g key={idx}>
                 <line
@@ -306,9 +295,8 @@ export const EvidenceBoard: React.FC<Props> = ({ state }) => {
             key={node.id}
             type="button"
             style={{ left: `${node.x}%`, top: `${node.y}%` }}
-            className={`board-node tone-${node.tone} ${selectedId === node.id ? 'selected' : ''} ${
-              !node.unlocked ? 'locked' : ''
-            }`}
+            className={`board-node tone-${node.tone} ${selectedId === node.id ? 'selected' : ''} ${!node.unlocked ? 'locked' : ''
+              }`}
             onClick={() => setSelectedId(node.id)}
           >
             <span className="pin-head" aria-hidden="true" />
@@ -347,9 +335,8 @@ export const EvidenceBoard: React.FC<Props> = ({ state }) => {
           {evidenceSlots.map(({ num, rec }) => (
             <div
               key={num}
-              className={`ev-pin-card ${
-                rec ? (rec.clean ? 'clean' : 'damaged') : 'pending'
-              }`}
+              className={`ev-pin-card ${rec ? (rec.clean ? 'clean' : 'damaged') : 'pending'
+                }`}
             >
               <div className="ev-pin-top">
                 <strong>E{num}</strong>
@@ -359,18 +346,18 @@ export const EvidenceBoard: React.FC<Props> = ({ state }) => {
                 {rec
                   ? rec.evidenceSummary
                   : num === 1
-                  ? '11:00 PM Warehouse'
-                  : num === 2
-                  ? '11:50 PM City Chase'
-                  : num === 3
-                  ? '12:40 AM Maya’s Desk'
-                  : num === 4
-                  ? '1:30 AM Kabir’s Lab'
-                  : num === 5
-                  ? '2:20 AM Rooftops'
-                  : num === 6
-                  ? '3:10 AM Zara’s Club'
-                  : '4:00 AM Diner Booth'}
+                    ? '11:00 PM Warehouse'
+                    : num === 2
+                      ? '11:50 PM City Chase'
+                      : num === 3
+                        ? '12:40 AM Maya’s Desk'
+                        : num === 4
+                          ? '1:30 AM Kabir’s Lab'
+                          : num === 5
+                            ? '2:20 AM Rooftops'
+                            : num === 6
+                              ? '3:10 AM Zara’s Club'
+                              : '4:00 AM Diner Booth'}
               </p>
             </div>
           ))}

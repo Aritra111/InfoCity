@@ -19,9 +19,10 @@ const AVATARS: { id: 0 | 1 | 2; charId: CharacterId; label: string; styleTag: st
   { id: 2, charId: 'driver_2', label: 'Midnight Leather', styleTag: 'Street Sharp' },
 ];
 
+const FIXED_CAR_NUMBER = 'NV-04-729';
+
 export const PlayerCreation: React.FC<Props> = ({ initialProfile, onEngineStart, onComplete }) => {
   const [name, setName] = useState(initialProfile.name || '');
-  const [plate, setPlate] = useState(initialProfile.plate || '');
   const [backgroundId, setBackgroundId] = useState(initialProfile.backgroundId || 'outsider');
   const [avatarIndex, setAvatarIndex] = useState(initialProfile.avatarIndex || 0);
   const [ignitionTries, setIgnitionTries] = useState(0);
@@ -49,11 +50,11 @@ export const PlayerCreation: React.FC<Props> = ({ initialProfile, onEngineStart,
 
   const handleBegin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (ignitionTries < 2 || !name.trim() || !plate.trim()) return;
+    if (ignitionTries < 2 || !name.trim()) return;
     soundEngine.playClick();
     onComplete({
       name: name.trim(),
-      plate: plate.trim().toUpperCase(),
+      plate: FIXED_CAR_NUMBER,
       backgroundId,
       avatarIndex,
     });
@@ -91,7 +92,7 @@ export const PlayerCreation: React.FC<Props> = ({ initialProfile, onEngineStart,
                 className="showcase-img"
               />
               <div className="showcase-hud-overlay">
-                <span className="badge badge-cyan">{plate.trim() ? plate.trim().toUpperCase() : 'CAB ID'}</span>
+                <span className="badge badge-cyan">{FIXED_CAR_NUMBER}</span>
                 <h3>{name.trim() || 'CAB DRIVER'}</h3>
                 <span>{activeAvatar.label} · {activeAvatar.styleTag}</span>
               </div>
@@ -115,15 +116,14 @@ export const PlayerCreation: React.FC<Props> = ({ initialProfile, onEngineStart,
               </div>
 
               <div className="form-group">
-                <label htmlFor="plate-input">Cab ID / Plate</label>
+                <label htmlFor="plate-fixed">Cab Car Number (Fixed)</label>
                 <input
-                  id="plate-input"
+                  id="plate-fixed"
                   type="text"
-                  maxLength={18}
-                  value={plate}
-                  onChange={(e) => setPlate(e.target.value)}
-                  placeholder="Enter Cab ID (e.g. NV-04-729)"
-                  required
+                  value={FIXED_CAR_NUMBER}
+                  readOnly
+                  aria-readonly="true"
+                  className="opacity-85 cursor-not-allowed font-mono font-bold text-cyan-300"
                 />
               </div>
             </div>
@@ -199,7 +199,7 @@ export const PlayerCreation: React.FC<Props> = ({ initialProfile, onEngineStart,
         <button
           type="submit"
           className="btn btn-primary btn-lg"
-          disabled={ignitionTries < 2 || !name.trim() || !plate.trim()}
+          disabled={ignitionTries < 2 || !name.trim()}
         >
           Inspect Glovebox Case File →
         </button>

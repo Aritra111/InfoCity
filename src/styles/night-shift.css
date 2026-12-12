@@ -196,15 +196,61 @@ h3,
   top: 0;
   z-index: 25;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 11px 22px;
-  background: rgba(8, 11, 18, 0.86);
+  flex-direction: column;
+  gap: 8px;
+  padding: 9px 18px;
+  background: rgba(8, 11, 18, 0.9);
   backdrop-filter: blur(18px);
   border-bottom: 1px solid rgba(0, 229, 255, 0.2);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+.hud-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+
+.hud-logo-college-wrap {
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 8px;
+  padding: 3px 7px;
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+  max-width: 58%;
+}
+
+.hud-logo-college {
+  height: 28px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.hud-logo-club-wrap {
+  background: #ffffff;
+  border-radius: 999px;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(0, 229, 255, 0.5);
+  box-shadow: 0 4px 16px rgba(0, 229, 255, 0.25);
+  flex-shrink: 0;
+}
+
+.hud-logo-club {
+  height: 36px;
+  width: 36px;
+  border-radius: 999px;
+  object-fit: cover;
+  display: block;
 }
 
 .hud-left,
@@ -212,7 +258,17 @@ h3,
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 9px;
+  gap: 8px;
+}
+
+.hud-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.hud-right {
+  width: 100%;
+  justify-content: flex-end;
 }
 
 .brand-btn {
@@ -1595,7 +1651,7 @@ h3,
 .evidence-cards-grid,
 .verdict-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
   gap: 10px;
 }
 
@@ -1699,7 +1755,8 @@ h3,
 
 .keypad-grid {
   display: grid;
-  grid-template-columns: repeat(4, 58px);
+  grid-template-columns: repeat(4, minmax(46px, 58px));
+  max-width: 100%;
   gap: 8px;
 }
 
@@ -2337,7 +2394,7 @@ h3,
 
 .poi-dossier-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
   gap: 12px;
 }
 
@@ -2594,7 +2651,7 @@ h3,
 .score-headline-grid,
 .results-tables {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
   gap: 14px;
 }
 
@@ -2713,7 +2770,7 @@ h3,
 
 .optional-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
   gap: 8px;
 }
 
@@ -2746,7 +2803,7 @@ h3,
 
 .arcade-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
   gap: 10px;
 }
 
@@ -2782,9 +2839,104 @@ h3,
   }
 }
 
+@media (max-width: 720px) {
+  .hud-top-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .hud-logo-college-wrap {
+    order: 1;
+  }
+
+  .hud-logo-club-wrap {
+    order: 2;
+  }
+
+  .hud-left {
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+    gap: 6px;
+  }
+
+  .hud-right {
+    justify-content: flex-start;
+    gap: 6px;
+  }
+}
+
 @media (max-width: 640px) {
+  .main-stage {
+    margin: 12px auto 32px;
+    padding: 0 10px;
+  }
+
   .scene-panel {
-    padding: 18px 14px;
+    padding: 15px 12px;
+    gap: 14px;
+  }
+
+  .panel-header h2,
+  .scene-panel h2 {
+    font-size: 1.25rem;
+  }
+
+  .location-hero-banner {
+    min-height: 140px;
+  }
+
+  .location-hero-overlay {
+    padding: 12px;
+  }
+
+  .showcase-portrait-wrap {
+    height: 230px;
+  }
+
+  .choice-row-top {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .minigame-card {
+    padding: 13px 11px;
+  }
+
+  .cipher-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .cipher-label {
+    width: auto;
+    text-align: center;
+  }
+
+  .digit-box {
+    width: 38px;
+    height: 38px;
+    font-size: 1.05rem;
+  }
+
+  .poi-card {
+    flex-direction: column;
+  }
+
+  .dossier-modal {
+    max-height: 94vh;
+  }
+
+  .dossier-header,
+  .dossier-tabs,
+  .dossier-body {
+    padding: 12px;
+  }
+
+  .mini-row {
+    grid-template-columns: 1fr auto;
+    gap: 6px 10px;
   }
 
   .score-breakdown-bar,
@@ -2800,7 +2952,27 @@ h3,
   }
 
   .top-hud {
-    padding: 10px 12px;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .hud-logo-college {
+    height: 22px;
+  }
+
+  .hud-logo-club {
+    height: 30px;
+    width: 30px;
+  }
+
+  .brand-title {
+    font-size: 0.85rem;
+  }
+
+  .hud-clock,
+  .hud-stat {
+    font-size: 0.74rem;
+    padding: 2px 8px;
   }
 
   .corkboard-canvas {
