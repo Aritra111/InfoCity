@@ -10,7 +10,9 @@ const JWT_SECRET = new TextEncoder().encode(
 const ADMIN_COOKIE = 'cae-admin-session';
 const TEAM_COOKIE = 'cae-team-token';
 
-const IS_HTTPS_APP = (process.env.NEXT_PUBLIC_APP_URL || '').startsWith('https://');
+const IS_HTTPS_APP =
+  (process.env.NEXT_PUBLIC_APP_URL || '').startsWith('https://') ||
+  process.env.VERCEL === '1';
 const ADMIN_SESSION_DURATION = 24 * 60 * 60 * 1000; // 24 hours
 
 export async function hashPassword(password: string): Promise<string> {
