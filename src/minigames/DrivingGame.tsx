@@ -27,8 +27,8 @@ export const DrivingGame: React.FC<Props> = ({ mode, skillLevel, onComplete }) =
   );
   const [started, setStarted] = useState(false);
 
-  // D2 Training is longer & more complex (4 lanes, 28s); M2 is a narrow 2-lane pursuit (24s)
-  const laneCount = isMission ? 2 : 4;
+  // Both D2 Training (28s) and M2 Pursuit (24s) use the 4-lane city layout
+  const laneCount = 4;
   const totalTime = isMission ? 24 : 28;
 
   const [hud, setHud] = useState({
@@ -36,12 +36,17 @@ export const DrivingGame: React.FC<Props> = ({ mode, skillLevel, onComplete }) =
     hits: 0,
     boosts: 0,
     timeLeft: totalTime,
-    phaseLabel: isMission ? 'Narrow 2-Lane Pursuit' : 'Lap 1 · Downtown Traffic',
+    phaseLabel: isMission ? '4-Lane Pursuit' : 'Lap 1 · Downtown Traffic',
   });
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const laneRef = useRef(isMission ? 0 : 1);
+  const laneRef = useRef(1);
   const finishedRef = useRef(false);
+  const pointerGestureRef = useRef<{ active: boolean; startX: number; moved: boolean }>({
+    active: false,
+    startX: 0,
+    moved: false,
+  });
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
 
@@ -82,10 +87,10 @@ export const DrivingGame: React.FC<Props> = ({ mode, skillLevel, onComplete }) =
     if (!started) {
       const w = canvas.width;
       const h = canvas.height;
-      const roadMargin = isMission ? 78 : 24;
+      const roadMargin = 24;
       const roadW = w - roadMargin * 2;
       const laneW = roadW / laneCount;
-      const playerX = roadMargin + (isMission ? 0 : 1) * laneW + laneW / 2;
+      const playerX = roadMargin + 1 * laneW + laneW / 2;
       const playerY = h - 54;
 
       ctx.fillStyle = '#080B12';
@@ -122,15 +127,15 @@ export const DrivingGame: React.FC<Props> = ({ mode, skillLevel, onComplete }) =
     }
 
     finishedRef.current = false;
-    laneRef.current = isMission ? 0 : 1;
+    laneRef.current = 1;
 
     const routeConfig = {
-      highway: { speed: isMission ? 305 : 275, spawnRate: isMission ? 0.54 : 0.48, qualityBonus: 0 },
+      highway: { speed: isMission ? 290 : 275, spawnRate: 0.48, qualityBonus: 0 },
       market: { speed: 270, spawnRate: 0.48, qualityBonus: 4 },
       old_quarter: { speed: 280, spawnRate: 0.5, qualityBonus: 6 },
       flyover: {
-        speed: 285,
-        spawnRate: 0.66,
+        speed: 280,
+        spawnRate: 0.56,
         qualityBonus: skillLevel === 3 ? 22 : 14,
       },
     }[route];
@@ -182,64 +187,51 @@ export const DrivingGame: React.FC<Props> = ({ mode, skillLevel, onComplete }) =
 
       spawnTimer -= dt;
       if (spawnTimer <= 0) {
-        if (isMission) {
-          // Narrow 2-lane pursuit: always spawn 1 hazard or boost in one of the 2 lanes
-          spawnTimer = routeConfig.spawnRate * (progressRatio > 0.55 ? 0.88 : 1);
-          const lane = Math.floor(Math.random() * 2);
-          const roll = Math.random();
-          const kind: Obstacle['kind'] =
-            roll < (route === 'flyover' ? 0.3 : 0.2)
-              ? 'boost'
-              : roll < 0.65
-                ? 'car'
-                : 'cone';
-          obstacles.push({ lane, y: -36, kind });
-        } else {
-          // D2 Complex 4-lane Downtown circuit: chicanes (2 lanes blocked) + lane-changing cars + oil slicks
-          spawnTimer = progressRatio > 0.5 ? 0.42 : 0.5;
-          const freeLane = Math.floor(Math.random() * 4);
-          const waveRoll = Math.random();
-          if (waveRoll < 0.36) {
-            // Double barrier chicane leaving 2 lanes open
-            const blockCount = progressRatio > 0.55 ? 3 : 2;
-            const candidates = [0, 1, 2, 3].filter((l) => l !== freeLane);
-            for (let i = 0; i < Math.min(blockCount, candidates.length); i++) {
-              const lane = candidates[i];
-              obstacles.push({
-                lane,
-                y: -36,
-                kind: i === 0 ? 'car' : Math.random() < 0.5 ? 'cone' : 'slick',
-              });
-            }
-            if (Math.random() < 0.45) {
-              obstacles.push({ lane: freeLane, y: -36, kind: 'boost' });
-            }
-          } else {
-            const lane = Math.floor(Math.random() * 4);
-            const roll = Math.random();
-            const isShifter = roll >= 0.35 && roll < 0.68;
-            const shiftDir = lane === 0 ? 1 : lane === 3 ? -1 : Math.random() < 0.5 ? 1 : -1;
+        // 4-lane circuit & pursuit: chicanes (2-3 lanes blocked) + lane-changing cars + oil slicks + boosts
+        const baseSpawn = isMission ? routeConfig.spawnRate : 0.5;
+        spawnTimer = progressRatio > 0.5 ? Math.max(0.4, baseSpawn - 0.08) : baseSpawn;
+        const freeLane = Math.floor(Math.random() * 4);
+        const waveRoll = Math.random();
+        if (waveRoll < 0.36) {
+          const blockCount = progressRatio > 0.55 ? 3 : 2;
+          const candidates = [0, 1, 2, 3].filter((l) => l !== freeLane);
+          for (let i = 0; i < Math.min(blockCount, candidates.length); i++) {
+            const lane = candidates[i];
             obstacles.push({
               lane,
-              targetLane: isShifter ? lane + shiftDir : undefined,
-              shifted: false,
               y: -36,
-              kind:
-                roll < 0.25
-                  ? 'boost'
-                  : roll < 0.68
-                    ? 'car'
-                    : roll < 0.86
-                      ? 'slick'
-                      : 'cone',
+              kind: i === 0 ? 'car' : Math.random() < 0.5 ? 'cone' : 'slick',
             });
           }
+          if (Math.random() < (isMission && route === 'flyover' ? 0.55 : 0.45)) {
+            obstacles.push({ lane: freeLane, y: -36, kind: 'boost' });
+          }
+        } else {
+          const lane = Math.floor(Math.random() * 4);
+          const roll = Math.random();
+          const isShifter = roll >= 0.35 && roll < 0.68;
+          const shiftDir = lane === 0 ? 1 : lane === 3 ? -1 : Math.random() < 0.5 ? 1 : -1;
+          const boostThreshold = isMission && route === 'flyover' ? 0.32 : 0.25;
+          obstacles.push({
+            lane,
+            targetLane: isShifter ? lane + shiftDir : undefined,
+            shifted: false,
+            y: -36,
+            kind:
+              roll < boostThreshold
+                ? 'boost'
+                : roll < 0.68
+                  ? 'car'
+                  : roll < 0.86
+                    ? 'slick'
+                    : 'cone',
+          });
         }
       }
 
       const w = canvas.width;
       const h = canvas.height;
-      const roadMargin = isMission ? 78 : 24;
+      const roadMargin = 24;
       const roadW = w - roadMargin * 2;
       const laneW = roadW / laneCount;
       const playerX = roadMargin + laneRef.current * laneW + laneW / 2;
@@ -249,8 +241,8 @@ export const DrivingGame: React.FC<Props> = ({ mode, skillLevel, onComplete }) =
         const ob = obstacles[i];
         ob.y += speed * dt;
 
-        // D2 lane-changing traffic cars signal & shift mid-road
-        if (!isMission && ob.targetLane !== undefined && !ob.shifted && ob.y > 75) {
+        // Lane-changing traffic cars signal & shift mid-road
+        if (ob.targetLane !== undefined && !ob.shifted && ob.y > 75) {
           ob.lane = ob.targetLane;
           ob.shifted = true;
         }
@@ -292,7 +284,7 @@ export const DrivingGame: React.FC<Props> = ({ mode, skillLevel, onComplete }) =
       ctx.fillStyle = '#0f172a';
       ctx.fillRect(roadMargin, 0, roadW, h);
 
-      // Lane lines (1 divider line for M2 narrow 2-lane; 3 dividers for D2 4-lane)
+      // Lane lines (3 dividers across 4 lanes)
       ctx.strokeStyle = isMission ? 'rgba(250, 204, 21, 0.55)' : 'rgba(0, 229, 255, 0.38)';
       ctx.lineWidth = 2;
       ctx.setLineDash([22, 22]);
@@ -325,8 +317,8 @@ export const DrivingGame: React.FC<Props> = ({ mode, skillLevel, onComplete }) =
           ctx.fillStyle = '#FF3B5C';
           ctx.fillRect(ox - 13, ob.y + 16, 8, 5);
           ctx.fillRect(ox + 5, ob.y + 16, 8, 5);
-          // Turn signal indicator on lane-switching D2 traffic
-          if (!isMission && ob.targetLane !== undefined && !ob.shifted) {
+          // Turn signal indicator on lane-switching traffic
+          if (ob.targetLane !== undefined && !ob.shifted) {
             ctx.fillStyle = '#FACC15';
             const sigX = ob.targetLane > ob.lane ? ox + 11 : ox - 16;
             ctx.fillRect(sigX, ob.y - 18, 5, 6);
@@ -366,8 +358,8 @@ export const DrivingGame: React.FC<Props> = ({ mode, skillLevel, onComplete }) =
         timeLeft: Math.max(0, Math.ceil(totalTime - elapsed)),
         phaseLabel: isMission
           ? progress > 55
-            ? 'Siren Lock · Narrow 2-Lane Sprint'
-            : 'Narrow 2-Lane Pursuit'
+            ? 'Siren Lock · 4-Lane Sprint'
+            : '4-Lane Pursuit'
           : progress > 50
             ? 'Lap 2 · Dense Chicane Rush'
             : 'Lap 1 · Shifting Traffic',
@@ -389,11 +381,11 @@ export const DrivingGame: React.FC<Props> = ({ mode, skillLevel, onComplete }) =
       <div className="minigame-header">
         <div>
           <span className="badge badge-cyan">
-            {isMission ? 'Mission 2 · Narrow 2-Lane Chase' : 'Day 2 · Complex Circuit'}
+            {isMission ? 'Mission 2 · 4-Lane Chase' : 'Day 2 · Complex Circuit'}
           </span>
           <h3>
             {isMission
-              ? 'Thread the Narrow 2-Lane Pursuit'
+              ? 'Outrun Pursuit Across 4 Lanes (24s)'
               : 'Read Shifting Traffic & Chicanes (28s)'}
           </h3>
         </div>
@@ -406,17 +398,17 @@ export const DrivingGame: React.FC<Props> = ({ mode, skillLevel, onComplete }) =
 
       <p className="minigame-instructions">
         {isMission
-          ? 'Narrow 2-lane street! Switch between the 2 lanes using Left / Right arrows or tap buttons to dodge interceptors and hit >> escape lines.'
+          ? '4-lane pursuit! Steer using Left / Right arrows, swipe or tap the road, or use the Steer buttons below to dodge cars, cones & oil slicks and hit >> lines.'
           : 'Watch amber blinker cars that shift lanes, dodge purple oil slicks & multi-lane chicanes, and hit >> cyan apex lines across 2 laps.'}
       </p>
 
       {isMission && !started && (
         <div className="route-selector">
-          <p className="route-label">Choose your narrow 2-lane pursuit route:</p>
+          <p className="route-label">Choose your 4-lane pursuit route:</p>
           <div className="route-grid">
             {(
               [
-                { id: 'highway', name: 'Fast Highway', desc: 'High speed 2-lane shoulder' },
+                { id: 'highway', name: 'Fast Highway', desc: 'High speed 4-lane expressway' },
                 { id: 'market', name: 'Crowded Market Road', desc: 'Tight stalls, dense barriers' },
                 { id: 'old_quarter', name: 'Old Quarter Lanes', desc: 'Blind brick alley corridor' },
               ] as const
@@ -437,6 +429,7 @@ export const DrivingGame: React.FC<Props> = ({ mode, skillLevel, onComplete }) =
 
             {skillLevel >= 2 ? (
               <button
+                key="flyover"
                 type="button"
                 className={`route-btn route-btn-perk ${route === 'flyover' ? 'active' : ''}`}
                 onClick={() => {
@@ -445,7 +438,7 @@ export const DrivingGame: React.FC<Props> = ({ mode, skillLevel, onComplete }) =
                 }}
               >
                 <strong>Elena&apos;s Flyover (Lv {skillLevel})</strong>
-                <span>Clean 2-lane underpass—keeps police uninvolved</span>
+                <span>Clean 4-lane underpass—keeps police uninvolved</span>
               </button>
             ) : (
               <div className="route-btn locked">
@@ -462,40 +455,110 @@ export const DrivingGame: React.FC<Props> = ({ mode, skillLevel, onComplete }) =
           <div className="progress-bar-slim">
             <div className="progress-fill-cyan" style={{ width: `${hud.progress}%` }} />
           </div>
-          <div className="w-full flex flex-col md:flex-row items-center md:items-stretch justify-center gap-4">
-            <div className="relative flex justify-center shrink-0">
-              <canvas
-                ref={canvasRef}
-                width={340}
-                height={300}
-                className="game-canvas"
-                onPointerDown={(e) => {
-                  if (!started) return;
-                  const rect = e.currentTarget.getBoundingClientRect();
-                  const relX = e.clientX - rect.left;
-                  moveLane(relX < rect.width / 2 ? -1 : 1);
-                }}
-              />
-              {!started && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#070913]/65 backdrop-blur-[1.5px] rounded-xl p-4 gap-3">
-                  <div className="text-xs font-mono uppercase tracking-widest text-cyan-300 text-center">
-                    {isMission ? 'Narrow 2-Lane Pursuit Ready' : 'Downtown 4-Lane Circuit Ready'}
+          <div className="w-full flex flex-col md:flex-row items-center md:items-start justify-center gap-4">
+            <div className="w-full md:w-auto flex flex-col items-center gap-2.5 shrink-0">
+              <div className="relative flex justify-center w-full max-w-[340px]">
+                <canvas
+                  ref={canvasRef}
+                  width={340}
+                  height={300}
+                  className="game-canvas driving-canvas"
+                  onPointerDown={(e) => {
+                    if (!started) return;
+                    e.preventDefault();
+                    try {
+                      e.currentTarget.setPointerCapture(e.pointerId);
+                    } catch {
+                      // ignore if capture unsupported
+                    }
+                    pointerGestureRef.current = {
+                      active: true,
+                      startX: e.clientX,
+                      moved: false,
+                    };
+                  }}
+                  onPointerMove={(e) => {
+                    if (!started || !pointerGestureRef.current.active) return;
+                    const dx = e.clientX - pointerGestureRef.current.startX;
+                    if (Math.abs(dx) >= 28) {
+                      moveLane(dx < 0 ? -1 : 1);
+                      pointerGestureRef.current.startX = e.clientX;
+                      pointerGestureRef.current.moved = true;
+                    }
+                  }}
+                  onPointerUp={(e) => {
+                    if (!started || !pointerGestureRef.current.active) return;
+                    const wasMoved = pointerGestureRef.current.moved;
+                    pointerGestureRef.current.active = false;
+                    if (!wasMoved) {
+                      const rect = e.currentTarget.getBoundingClientRect();
+                      const relX = e.clientX - rect.left;
+                      moveLane(relX < rect.width / 2 ? -1 : 1);
+                    }
+                  }}
+                  onPointerCancel={() => {
+                    pointerGestureRef.current.active = false;
+                  }}
+                />
+                {!started && (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#070913]/65 backdrop-blur-[1.5px] rounded-xl p-4 gap-3">
+                    <div className="text-xs font-mono uppercase tracking-widest text-cyan-300 text-center">
+                      {isMission ? '4-Lane Pursuit Ready' : 'Downtown 4-Lane Circuit Ready'}
+                    </div>
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-lg"
+                      onClick={() => {
+                        soundEngine.playIgnitionSuccess();
+                        setStarted(true);
+                      }}
+                    >
+                      Hit the Gas ({totalTime}s)
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    className="btn btn-primary btn-lg"
-                    onClick={() => {
-                      soundEngine.playIgnitionSuccess();
-                      setStarted(true);
-                    }}
-                  >
-                    Hit the Gas ({totalTime}s)
-                  </button>
-                </div>
-              )}
+                )}
+              </div>
+
+              {/* Touch Steer Buttons placed immediately under road for thumb play on phones */}
+              <div className="touch-pad-row">
+                <button
+                  type="button"
+                  className="btn btn-outline btn-touch-steer select-none touch-manipulation"
+                  onPointerDown={(e) => {
+                    e.preventDefault();
+                    moveLane(-1);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      moveLane(-1);
+                    }
+                  }}
+                  disabled={!started}
+                >
+                  ◀ Steer Left
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-touch-steer select-none touch-manipulation"
+                  onPointerDown={(e) => {
+                    e.preventDefault();
+                    moveLane(1);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      moveLane(1);
+                    }
+                  }}
+                  disabled={!started}
+                >
+                  Steer Right ▶
+                </button>
+              </div>
             </div>
 
-            {/* Right-side Obstacles Legend right beside the race */}
+            {/* Obstacles Legend (right of race on desktop, neatly below steer buttons on phone) */}
             <div className="w-full md:w-52 bg-[#0b1224]/90 border border-slate-700/80 rounded-xl p-3.5 flex flex-col justify-between gap-3 text-left">
               <div className="space-y-2.5">
                 <div className="text-[10px] font-mono font-bold uppercase tracking-widest text-rose-400">
@@ -523,17 +586,15 @@ export const DrivingGame: React.FC<Props> = ({ mode, skillLevel, onComplete }) =
                   </div>
                 </div>
 
-                {!isMission && (
-                  <div className="flex items-center gap-2.5 p-2 rounded-lg bg-purple-950/35 border border-purple-500/30">
-                    <div className="w-7 h-7 flex items-center justify-center shrink-0">
-                      <span className="w-6 h-3.5 rounded-full bg-[#9D4EDD]/60 border border-[#9D4EDD] inline-block" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold text-white leading-tight">Oil Slick</div>
-                      <div className="text-[10px] text-slate-400">Purple spill — avoid!</div>
-                    </div>
+                <div className="flex items-center gap-2.5 p-2 rounded-lg bg-purple-950/35 border border-purple-500/30">
+                  <div className="w-7 h-7 flex items-center justify-center shrink-0">
+                    <span className="w-6 h-3.5 rounded-full bg-[#9D4EDD]/60 border border-[#9D4EDD] inline-block" />
                   </div>
-                )}
+                  <div>
+                    <div className="text-xs font-bold text-white leading-tight">Oil Slick</div>
+                    <div className="text-[10px] text-slate-400">Purple spill — avoid!</div>
+                  </div>
+                </div>
               </div>
 
               <div className="pt-2 border-t border-slate-800 space-y-1.5">
@@ -551,24 +612,6 @@ export const DrivingGame: React.FC<Props> = ({ mode, skillLevel, onComplete }) =
                 </div>
               </div>
             </div>
-          </div>
-          <div className="touch-pad-row">
-            <button
-              type="button"
-              className="btn btn-outline btn-touch-steer"
-              onClick={() => moveLane(-1)}
-              disabled={!started}
-            >
-              ◀ Steer Left
-            </button>
-            <button
-              type="button"
-              className="btn btn-outline btn-touch-steer"
-              onClick={() => moveLane(1)}
-              disabled={!started}
-            >
-              Steer Right ▶
-            </button>
           </div>
         </div>
     </div>

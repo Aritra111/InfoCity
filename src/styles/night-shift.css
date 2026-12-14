@@ -2891,7 +2891,7 @@ h3,
   }
 
   .showcase-portrait-wrap {
-    height: 230px;
+    height: 255px;
   }
 
   .choice-row-top {
@@ -2952,8 +2952,59 @@ h3,
   }
 
   .top-hud {
+    position: relative;
     padding: 8px 10px;
     gap: 6px;
+  }
+
+  .cinema-still-pan {
+    height: 185px;
+  }
+
+  .cinema-letterbox-top,
+  .cinema-letterbox-bottom {
+    display: none;
+  }
+
+  .prologue-footer {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .avatar-row {
+    grid-template-columns: 1fr;
+  }
+
+  .driver-showcase-card {
+    max-width: 280px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .btn-touch-steer {
+    min-height: 52px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    padding: 12px 10px;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+
+  .btn-touch-steer:active:not(:disabled) {
+    transform: scale(0.97);
+    border-color: var(--cyan);
+    background: rgba(0, 229, 255, 0.22);
+  }
+
+  .driving-canvas {
+    max-height: 44vh;
+    width: auto;
+    max-width: 100%;
+    aspect-ratio: 340 / 300;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   .hud-logo-college {

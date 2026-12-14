@@ -154,7 +154,7 @@ export const ViceCabBackdrop: React.FC<Props> = ({
       <svg
         viewBox="0 0 1440 420"
         preserveAspectRatio="none"
-        className="absolute bottom-0 left-0 w-full h-[46vh] opacity-55"
+        className="absolute bottom-0 left-0 w-full h-[28vh] sm:h-[46vh] opacity-40 sm:opacity-55"
       >
         <defs>
           <linearGradient id="neonStripePink" x1="0" y1="0" x2="1" y2="0">
@@ -196,7 +196,7 @@ export const ViceCabBackdrop: React.FC<Props> = ({
       {/* Left Palm Silhouette */}
       <svg
         viewBox="0 0 260 400"
-        className="palm-sway-left absolute bottom-[85px] -left-8 w-[210px] sm:w-[270px] opacity-70"
+        className="palm-sway-left absolute bottom-[72px] sm:bottom-[85px] -left-6 sm:-left-8 w-[112px] sm:w-[270px] opacity-35 sm:opacity-70"
       >
         <path d="M40 400 Q62 240 108 110" stroke="#050711" strokeWidth="13" fill="none" strokeLinecap="round" />
         <g fill="#050711">
@@ -212,7 +212,7 @@ export const ViceCabBackdrop: React.FC<Props> = ({
       {/* Right Palm Silhouette */}
       <svg
         viewBox="0 0 260 400"
-        className="palm-sway-right absolute bottom-[85px] -right-8 w-[200px] sm:w-[260px] opacity-70"
+        className="palm-sway-right absolute bottom-[72px] sm:bottom-[85px] -right-6 sm:-right-8 w-[108px] sm:w-[260px] opacity-35 sm:opacity-70"
       >
         <path d="M220 400 Q196 245 148 118" stroke="#050711" strokeWidth="12" fill="none" strokeLinecap="round" />
         <g fill="#050711">
@@ -246,8 +246,8 @@ export const ViceCabBackdrop: React.FC<Props> = ({
           </div>
 
           {/* Main Yellow-and-Black Cab #729 cruising left-to-right */}
-          <div className="moving-cab-track absolute bottom-[18px] left-0">
-            <div className="moving-cab-body relative">
+          <div className="moving-cab-track absolute bottom-[12px] sm:bottom-[18px] left-0">
+            <div className="moving-cab-body relative scale-[0.65] sm:scale-100 origin-bottom-left">
               {/* Wet Asphalt Reflection under Cab */}
               <div
                 className="absolute -bottom-3 left-10 w-[235px] h-4 rounded-full blur-md opacity-60"

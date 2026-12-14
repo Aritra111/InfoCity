@@ -175,11 +175,11 @@ export default function LandingPage() {
             </div>
           </motion.div>
 
-          {/* Scroll indicator */}
+          {/* Scroll indicator (desktop only so it never overlaps Start Card on phones) */}
           <a
             href="#how-it-works"
             aria-label="Scroll to overview"
-            className="absolute bottom-6 left-1/2 -translate-x-1/2 animate-bounce text-slate-400 hover:text-cyan-300 transition-colors"
+            className="hidden lg:inline-flex absolute bottom-6 left-1/2 -translate-x-1/2 animate-bounce text-slate-400 hover:text-cyan-300 transition-colors"
           >
             <ChevronDown size={26} />
           </a>

@@ -67,12 +67,12 @@ function getRulesGuide(
       };
     case 'driving':
       return {
-        title: isMission ? 'Narrow 2-Lane Pursuit Rules' : 'Complex Circuit Rules',
+        title: isMission ? '4-Lane Pursuit Rules' : 'Complex Circuit Rules',
         steps: isMission
           ? [
             'Choose your pursuit route before hitting the gas.',
-            'Switch cleanly between only 2 narrow lanes.',
-            'OBSTACLES: Red boxes / cars & Yellow cones / boxes — DODGE them!',
+            'Switch cleanly across 4 city lanes to dodge traffic.',
+            'OBSTACLES: Red boxes / cars, Yellow cones / boxes & Purple slicks — DODGE them!',
             'Cyan >> boxes are boost lines — drive through them for Apex speed bonus.',
           ]
           : [
@@ -81,12 +81,12 @@ function getRulesGuide(
             'Watch amber turn-blinkers—some cars switch lanes mid-road.',
             'Cyan >> boxes are boost lines — hit them for Apex bonus.',
           ],
-        controls: 'Arrow Left / Right, A / D, Tap Left/Right canvas, or Steer buttons.',
+        controls: 'Arrow Left / Right, A / D, Swipe / Tap road, or Steer buttons.',
         target: isMission ? 'Rating 60+ = Clean Evidence 2.' : '50+ = Lv 2 · 80+ = Lv 3.',
         perkNote: isMission
           ? skillLevel >= 2
-            ? `Lv ${skillLevel}: Elena’s clean 2-lane Flyover route unlocked.`
-            : 'Lv 1: Elena’s Flyover locked—use standard narrow streets.'
+            ? `Lv ${skillLevel}: Elena’s clean 4-lane Flyover route unlocked.`
+            : 'Lv 1: Elena’s Flyover locked—use standard city routes.'
           : 'Higher driving unlocks Elena’s police-free flyover in Mission 2.',
       };
     case 'detective':
@@ -280,8 +280,8 @@ function getSceneComms(
         speaker: 'Adrian (Rear Seat)',
         duringLine:
           skillLevel >= 2
-            ? '“Two narrow lanes—drop down Elena’s flyover underpass and shake those sedans!”'
-            : '“Narrow corridor! Thread the two lanes and keep off Hale’s bumpers!”',
+            ? '“Four lanes open—drop down Elena’s flyover underpass and shake those sedans!”'
+            : '“Heavy pursuit! Thread all four lanes and keep off Hale’s bumpers!”',
         successLine: '“Smooth breakaway. Sirens missed our plate completely.”',
         struggleLine: '“Hard scrapes on the barrier—Sameer’s going to hear about those fenders, and it cost time.”',
       };
